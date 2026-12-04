@@ -6,8 +6,8 @@ Generate fresh quizzes from all 700 verses of the Bhagavad Gita — and their En
 
 ## What it does
 
-- Choose a theme (such as Karma Yoga, Bhakti Yoga, or Dharma), a difficulty, the number of questions, and a question type — or mix all seven types.
-- Seven question types: Translation → Verse, Verse → Translation, Complete the Half-Verse, Who Said It?, Fill the Blank, Which Chapter?, and Word Meaning.
+- Choose a theme — the whole Gita, Karma, Bhakti, or Jñāna Yoga, or a single chapter — a difficulty, the number of questions, and a question type — or mix all seven types.
+- Seven question types: Translation → guess the verse, Verse → guess the meaning, Half-verse → complete it, Who said it?, Fill in the blank, Which chapter?, and Word meaning.
 - Every quiz is generated fresh, with a new random selection of verses and answer options each time.
 - Take the daily challenge for a quiz that is the same for everyone on a given day.
 - Export a quiz as Markdown, or print it.
