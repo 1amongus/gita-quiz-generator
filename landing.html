@@ -203,13 +203,18 @@
       .feedback .f-ref { font-weight: 700; color: var(--maroon); }
       .feedback .f-ctx { color: var(--ink-soft); }
 
-      /* ---------- petal burst (correct-answer celebration) ----------
-         The refined burst from the animation trials, as approved: one
-         continuous easeOutQuint curve (cubic-bezier(.22, 1, .36, 1))
-         carries each petal the whole way — it blooms in from nothing,
-         glides out decelerating, flutters sideways as it starts to fall,
-         and dissolves gradually across its whole second half. Transform
-         and opacity only, so it stays butter-smooth on a phone. */
+      /* ---------- vyuha celebrations (correct-answer animations) ----------
+         The celebration follows the formation this visit drew, the same
+         one the progress diagram fills in: Chakravyuha spins a spoked
+         wheel whose rings unlock outward, Padmavyuha blooms the refined
+         petal burst from the animation trials (one continuous
+         easeOutQuint curve, cubic-bezier(.22, 1, .36, 1), carrying each
+         petal the whole way — it blooms in from nothing, glides out
+         decelerating, flutters sideways as it starts to fall, and
+         dissolves gradually across its whole second half), and
+         Garuḍavyuha sweeps two feathered wings open. All in the quiz's
+         own gold, ivory and maroon. Transform and opacity only, so each
+         stays butter-smooth on a phone. */
       .petal {
         position: absolute;
         border-radius: 90% 4% 90% 4%;
@@ -287,6 +292,58 @@
         0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; }
         18% { opacity: .75; }
         100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; }
+      }
+      /* Chakravyuha: the spoked wheel spins up at the tapped answer,
+         turning as it grows, then dissolves — the rings unlocking. */
+      .chakra-wheel {
+        position: absolute;
+        width: 156px; height: 156px;
+        pointer-events: none;
+        z-index: 6;
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: chakra-spin .85s cubic-bezier(.22, 1, .36, 1) forwards;
+      }
+      .chakra-wheel svg { width: 100%; height: 100%; display: block; }
+      @keyframes chakra-spin {
+        0% { transform: translate(-50%, -50%) rotate(-40deg) scale(.3); opacity: 0; }
+        22% { opacity: 1; }
+        68% { opacity: .95; }
+        100% { transform: translate(-50%, -50%) rotate(150deg) scale(1.3); opacity: 0; }
+      }
+      /* Garuḍavyuha: feathers sweep out to left and right in a fan,
+         lifting first, then opening into the wing and fading. */
+      .feather {
+        position: absolute;
+        border-radius: 100% 8% 100% 8%;
+        pointer-events: none;
+        z-index: 6;
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: feather-sweep .8s cubic-bezier(.22, 1, .36, 1) forwards;
+      }
+      @keyframes feather-sweep {
+        0% { transform: translate(-50%, -50%) rotate(0deg) scale(.25); opacity: 0; }
+        26% { opacity: 1; }
+        55% { transform: translate(calc(-50% + var(--mx)), calc(-50% + var(--my))) rotate(var(--rotm)) scale(1.03); opacity: 1; }
+        100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(.94); opacity: 0; }
+      }
+      /* the eagle's beak: a small maroon point rising from the centre */
+      .garuda-beak {
+        position: absolute;
+        width: 18px; height: 16px;
+        background: var(--maroon);
+        clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        pointer-events: none;
+        z-index: 7;
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: beak-rise .7s cubic-bezier(.22, 1, .36, 1) forwards;
+      }
+      @keyframes beak-rise {
+        0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; }
+        30% { opacity: 1; }
+        100% { transform: translate(-50%, calc(-50% - 52px)) scale(1); opacity: 0; }
       }
       .card.burst-glow { animation: card-glow .6s cubic-bezier(.22, 1, .36, 1); }
       @keyframes card-glow {
@@ -391,6 +448,7 @@
            removed. */
         .petal { animation: none !important; }
         .sparkle { animation: none !important; }
+        .chakra-wheel, .feather, .garuda-beak { animation: none !important; }
         .burst-flash, .burst-ring, .burst-core { animation: none !important; }
         .card.burst-glow { animation: none !important; }
         .opt.correct, .opt.wrong, .feedback.show,
@@ -827,12 +885,156 @@
         renderProgress();
       }
 
-      /* Petal Burst — the refined celebration from the animation trials,
-         exactly as approved there: 26 two-tone petals on one continuous
-         ease, fluttering as they fall, over a soft core glow, flash and
-         ring, with twinkling gold stars. Transform + opacity only; the
-         Next button is live in the same tap. Under reduced motion the
-         burst parks as a still image for a full beat instead of flying. */
+      /* Vyuha celebrations — the correct-answer animation follows the
+         formation this visit drew, matching the progress diagram:
+         Chakravyuha spins its spoked rings open, Padmavyuha blooms the
+         refined petal burst from the animation trials (26 two-tone
+         petals on one continuous ease, fluttering as they fall, over a
+         soft core glow, flash and ring, with twinkling gold stars, now
+         in deep gold, pale gold and ivory with a maroon accent), and
+         Garuḍavyuha unfurls feathered wings. Transform + opacity only;
+         the Next button is live in the same tap. Under reduced motion
+         each celebration parks as a still image for a full beat
+         instead of flying. */
+      function burstStage(btn) {
+        const card = $('quizCard');
+        const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const cardRect = card.getBoundingClientRect();
+        const r = btn.getBoundingClientRect();
+        const cx = r.left - cardRect.left + r.width / 2;
+        const cy = r.top - cardRect.top + r.height / 2;
+        function spawn(cls) {
+          const n = document.createElement('span');
+          n.className = cls;
+          n.style.left = cx + 'px';
+          n.style.top = cy + 'px';
+          card.appendChild(n);
+          return n;
+        }
+        function flash() {
+          const f = spawn('burst-flash');
+          if (reduced) f.style.opacity = '.55';
+          setTimeout(function () { f.remove(); }, reduced ? 1500 : 600);
+        }
+        function glow() {
+          if (reduced) return;
+          card.classList.remove('burst-glow');
+          void card.offsetWidth;
+          card.classList.add('burst-glow');
+          setTimeout(function () { card.classList.remove('burst-glow'); }, 660);
+        }
+        return { card: card, reduced: reduced, cx: cx, cy: cy, spawn: spawn, flash: flash, glow: glow };
+      }
+      function spawnStars(st, count) {
+        const starCols = ['#ffe082', '#fff3c4', '#e0a916', '#fff8e1'];
+        for (let j = 0; j < count; j++) {
+          const s = st.spawn('sparkle');
+          const sang = (Math.PI * 2 * j) / count + Math.random() * 0.55;
+          const sdist = 74 + Math.random() * 100;
+          const ssize = 10 + Math.random() * 9;
+          const sdx = Math.cos(sang) * sdist;
+          const sdy = Math.sin(sang) * sdist - 18;
+          s.style.width = ssize + 'px';
+          s.style.height = ssize + 'px';
+          s.style.background = starCols[j % starCols.length];
+          s.style.setProperty('--smx', sdx * 0.7 + 'px');
+          s.style.setProperty('--smy', sdy * 0.7 - 10 + 'px');
+          s.style.setProperty('--sdx', sdx + 'px');
+          s.style.setProperty('--sdy', sdy + 'px');
+          if (st.reduced) {
+            s.style.opacity = '1';
+            s.style.transform = 'translate(calc(-50% + ' + sdx + 'px), calc(-50% + ' + sdy + 'px)) rotate(40deg)';
+          }
+          (function (node) { setTimeout(function () { node.remove(); }, st.reduced ? 1500 : 720); })(s);
+        }
+      }
+      /* Chakravyuha — a spoked wheel spins up at the tapped answer while
+         three gate rings expand and unlock in a staggered wave. */
+      function chakraBurst(btn) {
+        const st = burstStage(btn);
+        st.flash();
+        st.glow();
+        for (let i = 0; i < 3; i++) {
+          const ring = st.spawn('burst-ring');
+          if (!st.reduced) ring.style.animationDelay = (i * 90) + 'ms';
+          if (st.reduced) {
+            ring.style.opacity = '.5';
+            ring.style.transform = 'translate(-50%, -50%) scale(' + (1 + i * 0.7) + ')';
+          }
+          (function (node, wait) { setTimeout(function () { node.remove(); }, wait); })(ring, st.reduced ? 1500 : 720 + i * 90);
+        }
+        let spokes = '';
+        for (let s = 0; s < 8; s++) {
+          const a = s * Math.PI / 4;
+          spokes += '<line x1="60" y1="60" x2="' + (60 + 50 * Math.cos(a)).toFixed(1) + '" y2="' + (60 + 50 * Math.sin(a)).toFixed(1) + '"/>';
+        }
+        const wheel = document.createElement('span');
+        wheel.className = 'chakra-wheel';
+        wheel.style.left = st.cx + 'px';
+        wheel.style.top = st.cy + 'px';
+        wheel.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#b8860b"><circle cx="60" cy="60" r="52" stroke-width="3"/><circle cx="60" cy="60" r="37" stroke-width="2"/><circle cx="60" cy="60" r="22" stroke-width="2"/></g><g stroke="#7c2128" stroke-width="2.4">' + spokes + '</g><circle cx="60" cy="60" r="7" fill="#d4a017"/></svg>';
+        st.card.appendChild(wheel);
+        if (st.reduced) {
+          wheel.style.opacity = '.9';
+          wheel.style.transform = 'translate(-50%, -50%) rotate(35deg) scale(1)';
+        }
+        setTimeout(function () { wheel.remove(); }, st.reduced ? 1500 : 920);
+        spawnStars(st, 8);
+      }
+      /* Garuḍavyuha — fourteen feathers sweep out to left and right in
+         two fans, inner feathers first, while the beak rises from the
+         centre: the eagle opening its wings over the answer. */
+      function garudaBurst(btn) {
+        const st = burstStage(btn);
+        st.flash();
+        st.glow();
+        if (!st.reduced) {
+          const core = st.spawn('burst-core');
+          setTimeout(function () { core.remove(); }, 520);
+        }
+        const featherCols = [
+          ['#f0d488', '#b8860b'], ['#e3b93c', '#8a5f06'], ['#d98a8a', '#7c2128'],
+          ['#f7e7bd', '#caa22f'], ['#eec95c', '#a87408']
+        ];
+        [-1, 1].forEach(function (side) {
+          for (let i = 0; i < 7; i++) {
+            const f = st.spawn('feather');
+            const dx = side * (40 + i * 15);
+            const dy = -36 + i * 12;
+            const rot = side * (-26 + i * 9);
+            const mx = dx * 0.55;
+            const my = dy * 0.55 - 12;
+            const pair = featherCols[i % featherCols.length];
+            f.style.width = (38 + i * 2) + 'px';
+            f.style.height = '13px';
+            f.style.background = 'linear-gradient(135deg, ' + pair[0] + ' 0%, ' + pair[1] + ' 78%)';
+            f.style.setProperty('--mx', mx + 'px');
+            f.style.setProperty('--my', my + 'px');
+            f.style.setProperty('--dx', dx + 'px');
+            f.style.setProperty('--dy', dy + 'px');
+            f.style.setProperty('--rotm', rot * 0.7 + 'deg');
+            f.style.setProperty('--rot', rot + 'deg');
+            if (!st.reduced) f.style.animationDelay = (i * 26) + 'ms';
+            if (st.reduced) {
+              f.style.opacity = '1';
+              f.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) rotate(' + rot + 'deg) scale(.94)';
+            }
+            (function (node) { setTimeout(function () { node.remove(); }, st.reduced ? 1500 : 900); })(f);
+          }
+        });
+        const beak = st.spawn('garuda-beak');
+        if (st.reduced) {
+          beak.style.opacity = '1';
+          beak.style.transform = 'translate(-50%, calc(-50% - 30px))';
+        }
+        setTimeout(function () { beak.remove(); }, st.reduced ? 1500 : 760);
+        spawnStars(st, 6);
+      }
+      function vyuhaCelebration(btn) {
+        if (formation === 'chakra') chakraBurst(btn);
+        else if (formation === 'garuda') garudaBurst(btn);
+        else petalBurst(btn);
+      }
       function petalBurst(btn) {
         const card = $('quizCard');
         const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -864,9 +1066,9 @@
         /* Two-tone petals: a lit edge fading into the petal's deep colour,
            so each one reads as a real petal catching light, not a blob. */
         const petals = [
-          ['#ffb03a', '#e8590c'], ['#ffc94d', '#d97706'], ['#e2483d', '#c21807'],
-          ['#a83232', '#7b1e1e'], ['#4caf50', '#2e7d32'], ['#ffd54f', '#f59e0b'],
-          ['#e57373', '#b91c1c']
+          ['#ffe9a3', '#d4a017'], ['#fff6d8', '#e9c766'], ['#e9d193', '#b8860b'],
+          ['#d98a8a', '#7c2128'], ['#f7e7bd', '#caa22f'], ['#ffd968', '#b8860b'],
+          ['#eec95c', '#a87408']
         ];
         for (let i = 0; i < 26; i++) {
           const p = spawn('petal');
@@ -953,7 +1155,7 @@
           bestStreak = Math.max(bestStreak, streak);
           score += 100 + (streak > 1 ? (streak - 1) * 20 : 0);
           head = 'Correct.';
-          petalBurst(btn);
+          vyuhaCelebration(btn);
         } else {
           streak = 0;
           const right = q.options.filter(function (o) { return o.correct; })[0];
