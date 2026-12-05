@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google Tag Manager (GTM-NQWQ63NX) — same container as the quiz generator, so the Instagram → landing quiz → generator journey reports in one place -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQWQ63NX"></script>
+    <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Gita Daily Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Sanskrit&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6ecd9;
+        --bg-deep: #efe0c3;
+        --card: #fdf8ec;
+        --ink: #3d2417;
+        --ink-soft: #6d5138;
+        --maroon: #7c2128;
+        --maroon-deep: #5d161d;
+        --gold: #b8860b;
+        --gold-bright: #d4a017;
+        --gold-soft: #e9d193;
+        --line: #d8c08d;
+        --good: #2e6b34;
+        --good-bg: #e6efdc;
+        --bad: #9c2b23;
+        --bad-bg: #f6e0d8;
+        --shadow: 0 10px 30px rgba(93, 22, 29, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221016;
+          --bg-deep: #190b0f;
+          --card: #2e1a1c;
+          --ink: #f0dfc2;
+          --ink-soft: #c9ab84;
+          --maroon: #c8554f;
+          --maroon-deep: #a83a36;
+          --gold: #d4a017;
+          --gold-bright: #eec95c;
+          --gold-soft: #6d5620;
+          --line: #5c4433;
+          --good: #8fce97;
+          --good-bg: #24381f;
+          --bad: #f0927f;
+          --bad-bg: #46201c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        background:
+          radial-gradient(120% 60% at 50% -10%, var(--bg-deep), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---------- top strip ---------- */
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 14px 2px 6px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .brand svg { flex: none; }
+      .brand .b-name {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: 1.3rem; line-height: 1.05; color: var(--maroon);
+        letter-spacing: 0.01em;
+      }
+      .brand .b-sub { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.14em; text-transform: uppercase; }
+      .about-link {
+        font: inherit; font-size: 0.85rem; font-weight: 600;
+        color: var(--maroon); background: none; border: none; cursor: pointer;
+        padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+
+      /* ---------- progress ---------- */
+      .progress-zone {
+        display: flex; align-items: center; gap: 16px;
+        padding: 10px 4px 4px;
+      }
+      .diagram { flex: none; width: 118px; height: 118px; }
+      .diagram svg { width: 100%; height: 100%; display: block; }
+      .p-meta { flex: 1; min-width: 0; }
+      .p-count {
+        font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 700;
+        color: var(--ink); line-height: 1.1;
+      }
+      .p-count .of { color: var(--ink-soft); font-size: 1.05rem; font-weight: 600; }
+      .p-score { margin-top: 4px; font-size: 0.95rem; color: var(--ink-soft); }
+      .p-score strong { color: var(--maroon); font-size: 1.05rem; }
+      .p-streak { color: var(--gold); font-weight: 700; }
+      .dots { display: flex; gap: 7px; margin-top: 10px; }
+      .dot {
+        width: 11px; height: 11px; border-radius: 50%;
+        border: 2px solid var(--gold); background: transparent;
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+      .dot.done { background: var(--gold-bright); }
+      .dot.now { transform: scale(1.25); background: var(--gold-soft); }
+
+      .rule {
+        height: 3px; margin: 14px 0 0;
+        background: linear-gradient(90deg, transparent, var(--gold), var(--maroon), var(--gold), transparent);
+        border-radius: 2px; opacity: 0.85;
+      }
+
+      /* ---------- quiz card ---------- */
+      .card {
+        margin-top: 16px; background: var(--card);
+        border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 22px 20px 20px;
+        position: relative; overflow: hidden;
+      }
+      .card::before {
+        content: ""; position: absolute; inset: 6px;
+        border: 1px solid var(--gold-soft); border-radius: 9px; pointer-events: none;
+      }
+      .q-type {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--gold);
+      }
+      .q-ask {
+        font-family: "Cormorant Garamond", serif; font-weight: 700;
+        font-size: 1.5rem; line-height: 1.2; margin: 6px 0 14px; color: var(--ink);
+      }
+      .q-prompt {
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px; margin-bottom: 18px;
+      }
+      .q-prompt .dev {
+        font-family: "Tiro Devanagari Sanskrit", serif;
+        font-size: 1.22rem; line-height: 1.65; color: var(--ink);
+      }
+      .q-prompt .tr {
+        margin-top: 8px; font-size: 0.92rem; font-style: italic; color: var(--ink-soft); line-height: 1.5;
+      }
+      .q-prompt .en { font-size: 1.05rem; line-height: 1.55; color: var(--ink); }
+      .q-prompt .word-big {
+        font-family: "Tiro Devanagari Sanskrit", serif; font-size: 1.9rem; text-align: center; color: var(--maroon);
+      }
+      .q-prompt .word-tr { text-align: center; font-style: italic; color: var(--ink-soft); margin-top: 2px; }
+
+      .options { display: grid; gap: 10px; }
+      .opt {
+        font: inherit; text-align: left; cursor: pointer;
+        background: var(--card); color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 12px 14px; min-height: 52px;
+        display: flex; gap: 12px; align-items: flex-start;
+        transition: border-color 0.15s ease, background 0.15s ease;
+        width: 100%;
+      }
+      .opt:hover:not(:disabled), .opt:focus-visible:not(:disabled) { border-color: var(--gold-bright); }
+      .opt .key {
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        border: 1.5px solid var(--gold); color: var(--maroon);
+        font-weight: 700; font-size: 0.85rem;
+        display: flex; align-items: center; justify-content: center; margin-top: 1px;
+      }
+      .opt .o-text { flex: 1; font-size: 1rem; line-height: 1.45; }
+      .opt .o-text.dev { font-family: "Tiro Devanagari Sanskrit", serif; font-size: 1.08rem; line-height: 1.6; }
+      .opt .o-sub { display: block; font-size: 0.85rem; font-style: italic; color: var(--ink-soft); margin-top: 3px; font-family: "Source Sans 3", sans-serif; }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .opt.correct { border-color: var(--good); background: var(--good-bg); }
+      .opt.correct .key { border-color: var(--good); color: var(--good); }
+      .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .opt.wrong .key { border-color: var(--bad); color: var(--bad); }
+      .opt.dim { opacity: 0.55; }
+
+      .feedback {
+        margin-top: 16px; border-radius: 10px; padding: 13px 15px;
+        font-size: 0.98rem; line-height: 1.55; display: none;
+      }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--good-bg); border: 1px solid var(--good); }
+      .feedback.bad { background: var(--bad-bg); border: 1px solid var(--bad); }
+      .feedback .f-head { font-weight: 700; margin-bottom: 3px; }
+      .feedback .f-ref { font-weight: 700; color: var(--maroon); }
+      .feedback .f-ctx { color: var(--ink-soft); }
+
+      .next-row { margin-top: 16px; display: none; }
+      .next-row.show { display: block; }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer; border: none;
+        border-radius: 10px; padding: 13px 20px; min-height: 50px;
+        font-size: 1rem; width: 100%;
+      }
+      .btn-primary { background: var(--maroon); color: #fdf3dd; }
+      .btn-primary:hover { background: var(--maroon-deep); }
+      .btn-gold { background: var(--gold-bright); color: #3d2417; }
+      .btn-ghost {
+        background: transparent; color: var(--maroon);
+        border: 1.5px solid var(--maroon);
+      }
+
+      /* ---------- result ---------- */
+      .result { text-align: center; display: none; }
+      .result.show { display: block; }
+      .result .r-diagram { width: 150px; height: 150px; margin: 4px auto 6px; }
+      .result .r-diagram svg { width: 100%; height: 100%; }
+      .r-score {
+        font-family: "Cormorant Garamond", serif; font-size: 2.6rem; font-weight: 700;
+        color: var(--maroon); line-height: 1;
+      }
+      .r-of { color: var(--ink-soft); font-size: 1rem; margin-top: 4px; }
+      .r-msg {
+        font-family: "Cormorant Garamond", serif; font-size: 1.35rem; font-weight: 600;
+        margin: 12px 0 4px; color: var(--ink);
+      }
+      .r-sub { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.5; max-width: 40ch; margin: 0 auto; }
+      .r-actions { display: grid; gap: 10px; margin-top: 20px; text-align: center; }
+      .r-actions a.btn { text-decoration: none; display: flex; align-items: center; justify-content: center; }
+      .copied-note { font-size: 0.85rem; color: var(--good); min-height: 1.2em; font-weight: 600; }
+
+      .foot {
+        margin-top: 22px; text-align: center; font-size: 0.85rem; color: var(--ink-soft);
+      }
+      .foot button {
+        font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--maroon);
+        background: none; border: none; cursor: pointer; text-decoration: underline;
+        text-underline-offset: 3px; padding: 8px 6px;
+      }
+
+      /* ---------- about panel ---------- */
+      .about {
+        display: none; margin-top: 16px; background: var(--card);
+        border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px;
+        box-shadow: var(--shadow);
+      }
+      .about.show { display: block; }
+      .about h2 {
+        font-family: "Cormorant Garamond", serif; font-size: 1.5rem; margin: 0 0 6px; color: var(--maroon);
+      }
+      .about h3 {
+        font-family: "Cormorant Garamond", serif; font-size: 1.2rem; margin: 20px 0 4px; color: var(--ink);
+      }
+      .about h3 .dev { font-family: "Tiro Devanagari Sanskrit", serif; color: var(--maroon); font-size: 1.05rem; }
+      .about p { font-size: 0.97rem; line-height: 1.6; color: var(--ink); margin: 6px 0; }
+      .about p.note { color: var(--ink-soft); font-size: 0.9rem; }
+      .about .a-diagram { width: 104px; height: 104px; float: right; margin: 2px 0 8px 14px; }
+      .about .a-diagram svg { width: 100%; height: 100%; }
+      .about .clear { clear: both; }
+      .about a { color: var(--maroon); font-weight: 600; }
+
+      @media (max-width: 420px) {
+        .diagram { width: 96px; height: 96px; }
+        .q-ask { font-size: 1.35rem; }
+        .brand .b-name { font-size: 1.15rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="#b8860b" stroke-width="1.6">
+              <circle cx="20" cy="20" r="17.5" />
+              <circle cx="20" cy="20" r="11" />
+            </g>
+            <g stroke="#7c2128" stroke-width="1.6">
+              <line x1="20" y1="3" x2="20" y2="37" /><line x1="3" y1="20" x2="37" y2="20" />
+              <line x1="8" y1="8" x2="32" y2="32" /><line x1="32" y1="8" x2="8" y2="32" />
+            </g>
+            <circle cx="20" cy="20" r="3.2" fill="#d4a017" stroke="none" />
+          </svg>
+          <div>
+            <div class="b-name">Bhagavad Gita Quiz</div>
+            <div class="b-sub" id="brandSub">Today&rsquo;s questions</div>
+          </div>
+        </div>
+        <button class="about-link" id="aboutToggleTop" type="button">About the path</button>
+      </header>
+
+      <section class="progress-zone" aria-label="Your progress">
+        <div class="diagram" id="diagram" aria-hidden="true"></div>
+        <div class="p-meta">
+          <div class="p-count"><span id="qNow">Question 1</span> <span class="of" id="qOf">of 5</span></div>
+          <div class="p-score">Score <strong id="scoreVal">0</strong> <span class="p-streak" id="streakVal"></span></div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
+      </section>
+      <div class="rule"></div>
+
+      <main class="card" id="quizCard">
+        <div id="quizView">
+          <div class="q-type" id="qType"></div>
+          <h1 class="q-ask" id="qAsk"></h1>
+          <div class="q-prompt" id="qPrompt"></div>
+          <div class="options" id="qOptions"></div>
+          <div class="feedback" id="qFeedback" role="status"></div>
+          <div class="next-row" id="nextRow">
+            <button class="btn btn-primary" id="nextBtn" type="button">Next question</button>
+          </div>
+        </div>
+
+        <div class="result" id="resultView">
+          <div class="r-diagram" id="resultDiagram" aria-hidden="true"></div>
+          <div class="r-score" id="rScore">0</div>
+          <div class="r-of" id="rOf"></div>
+          <div class="r-msg" id="rMsg"></div>
+          <p class="r-sub" id="rSub"></p>
+          <div class="r-actions">
+            <button class="btn btn-primary" id="againBtn" type="button">Play Again</button>
+            <button class="btn btn-ghost" id="copyBtn" type="button">Copy link to share</button>
+            <div class="copied-note" id="copiedNote"></div>
+            <a class="btn btn-gold chapters-link" href="https://1amongus.github.io/gita-quiz-generator/chapters.html?utm_source=landing-quiz&amp;utm_medium=quiz&amp;utm_campaign=gita-journey" target="_blank" rel="noopener">Continue to Chapter Quizzes</a>
+            <a class="btn btn-ghost gen-link" href="https://1amongus.github.io/gita-quiz-generator/?utm_source=landing-quiz&amp;utm_medium=quiz&amp;utm_campaign=gita-journey" target="_blank" rel="noopener">Quiz Generator</a>
+          </div>
+        </div>
+      </main>
+
+      <p class="foot">
+        Verses and translations from the Bhagavad Gita.
+        <button type="button" id="aboutToggleFoot">About the path</button>
+      </p>
+
+      <section class="about" id="aboutPanel" aria-label="About the formations">
+        <h2>The path behind the quiz</h2>
+        <p>Each visit, the questions are laid out along one of three battle formations from the Mahabharata, drawn at random. The diagram beside your score fills in as you advance — ring by ring, petal by petal, or station by station — until you reach the centre. Nothing about the quiz changes; only the road in.</p>
+
+        <div class="a-diagram" data-diagram="chakra"></div>
+        <h3>The Wheel — Chakravyuha <span class="dev">चक्रव्यूह</span></h3>
+        <p>Concentric rings of warriors turning around a guarded centre, with a single winding way in. This is the formation Abhimanyu entered on the thirteenth day — he knew the way in, but not the way out. In the quiz you move inward: each right answer opens the next ring.</p>
+        <div class="clear"></div>
+
+        <div class="a-diagram" data-diagram="padma"></div>
+        <h3>The Lotus — Padmavyuha <span class="dev">पद्मव्यूह</span></h3>
+        <p>An array shaped like a lotus: rings of petals around a golden heart, opening outward to surround an enemy and closing to hold him. In the epics the lotus and the wheel are often two names for the same formation; here they are kept as two different roads — the lotus blooms one petal at a time, in stillness, with no turning.</p>
+        <div class="clear"></div>
+
+        <div class="a-diagram" data-diagram="garuda"></div>
+        <h3>The Eagle — Garuḍa Vyuha <span class="dev">गरुडव्यूह</span></h3>
+        <p>Bhishma arrayed the Kaurava army as a great eagle on the second day of the war — <em>gāruḍaṃ ca mahāvyūhaṃ cakre śāntanavastadā</em> (Bhishma Parva 56.2) — himself at the beak, with named kings at the eyes, wings and tail. In the quiz you strike station by station: wing, wing, neck, head, and the beak last.</p>
+        <div class="clear"></div>
+
+        <p class="note">Want to go further? The <a class="gen-link" href="https://1amongus.github.io/gita-quiz-generator/?utm_source=landing-quiz&amp;utm_medium=quiz&amp;utm_campaign=gita-journey" target="_blank" rel="noopener">full quiz generator</a> builds complete quizzes from all 700 verses, across every question type.</p>
+      </section>
+    </div>
+
+    <script>
+      "use strict";
+      /* ================= verse data (from the 700-verse quiz dataset) ================= */
+      const VERSES = [{"ch":1,"v":1,"speaker":"धृतराष्ट्र उवाच","text":"धृतराष्ट्र उवाच । धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः । मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥ १ ॥","translit":"dhṛtarāṣṭra uvāca — dharmakṣetre kurukṣetre samavetā yuyutsavaḥ । māmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ॥ 1 ॥","translation":"Dhṛtarāṣṭra said: O Sañjaya, assembled on the sacred field of Kurukṣetra, eager for battle — what did my sons and the sons of Pāṇḍu do?","context":"The blind king Dhṛtarāṣṭra, sitting in his palace at Hastināpura, asks his minister Sañjaya — who has been granted divine sight — to recount what is happening on the battlefield.","words":[["धृतराष्ट्र","dhṛtarāṣṭraḥ","Dhṛtarāṣṭra, the blind Kuru king"],["उवाच","uvāca","said"],["धर्मक्षेत्रे","dharmakṣetre","on the field of dharma, the sacred field"],["कुरुक्षेत्रे","kurukṣetre","at Kurukṣetra"],["समवेता","samavetāḥ","assembled, gathered together"],["युयुत्सवः","yuyutsavaḥ","eager to fight"],["मामकाः","māmakāḥ","“mine” — my sons, the Kauravas"],["पाण्डवाश्चैव","pāṇḍavāś caiva","and the Pāṇḍavas too"],["किमकुर्वत","kim akurvata","what did they do?"]]},{"ch":1,"v":10,"speaker":"दुर्योधनः","text":"अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम् । पर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम् ॥ १० ॥","translit":"aparyāptaṁ tad asmākaṁ balaṁ bhīṣmābhirakṣitam । paryāptaṁ tv idam eteṣāṁ balaṁ bhīmābhirakṣitam ॥ 10 ॥","translation":"“That army of ours, guarded by Bhīṣma, is beyond measure; but this army of theirs, guarded by Bhīma, is well within measure.”","context":"Duryodhana's verdict — one of the most debated verses in the chapter.","words":[["अपर्याप्तं","aparyāptam","unlimited — or, on a second reading, insufficient"],["तदस्माकं","tad asmākam","that (army) of ours"],["बलं","balam","army, strength"],["भीष्माभिरक्षितम्","bhīṣmābhirakṣitam","guarded by Bhīṣma"],["पर्याप्तं","paryāptam","limited, measurable"],["त्विदमेतेषां","tv idam eteṣām","but this one, of theirs"],["बलं","balam","army"],["भीमाभिरक्षितम्","bhīmābhirakṣitam","guarded by Bhīma"]]},{"ch":1,"v":19,"speaker":"सञ्जयः","text":"स घोषो धार्तराष्ट्राणां हृदयानि व्यदारयत् । नभश्च पृथिवीं चैव तुमुलो व्यनुनादयन् ॥ १९ ॥","translit":"sa ghoṣo dhārtarāṣṭrāṇāṁ hṛdayāni vyadārayat । nabhaś ca pṛthivīṁ caiva tumulo vyanunādayan ॥ 19 ॥","translation":"That tumultuous sound, echoing through sky and earth, tore the hearts of Dhṛtarāṣṭra's sons.","context":"The conch-blasts turn back on the Kauravas: the noise of the Pāṇḍava host becomes the first wound of the war — in the heart.","words":[["स","saḥ","that"],["घोषो","ghoṣaḥ","sound, roar"],["धार्तराष्ट्राणां","dhārtarāṣṭrāṇām","of Dhṛtarāṣṭra's sons"],["हृदयानि","hṛdayāni","the hearts"],["व्यदारयत्","vyadārayat","tore apart"],["नभश्च","nabhaś ca","and the sky"],["पृथिवीं","pṛthivīm","the earth"],["चैव","caiva","and also"],["तुमुलो","tumulaḥ","tumultuous"]]},{"ch":1,"v":28,"speaker":"अर्जुनः","text":"कृपया परयाविष्टो विषीदन्निदमब्रवीत् । दृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम् ॥ २८ ॥","translit":"kṛpayā parayāviṣṭo viṣīdann idam abravīt । dṛṣṭvemam svajanaṁ kṛṣṇa yuyutsuṁ samupasthitam ॥ 28 ॥","translation":"— overwhelmed by deep compassion, and sinking into grief, spoke these words: “Kṛṣṇa, seeing this my own kin assembled here, eager to fight —”","context":"The first line finishes the sentence begun in verse 27; with “दृष्ट्वेमं” Arjuna's own speech begins, and it runs on into verse 29.","words":[["कृपया","kṛpayā","by compassion"],["परयाविष्टो","parayāviṣṭaḥ","overwhelmed by the deepest"],["विषीदन्निदमब्रवीत्","viṣīdann idam abravīt","sinking into grief, spoke this"],["दृष्ट्वेमं","dṛṣṭvemam","having seen this"],["स्वजनं","svajanam","own kin"],["कृष्ण","kṛṣṇa","O Kṛṣṇa"],["युयुत्सुं","yuyutsum","eager to fight"],["समुपस्थितम्","samupasthitam","come together here"]]},{"ch":1,"v":37,"speaker":"अर्जुनः","text":"तस्मान्नार्हा वयं हन्तुं धार्तराष्ट्रान्स्वबान्धवान् । स्वजनं हि कथं हत्वा सुखिनः स्याम माधव ॥ ३७ ॥","translit":"tasmān nārhā vayaṁ hantuṁ dhārtarāṣṭrān svabāndhavān । svajanaṁ hi kathaṁ hatvā sukhinaḥ syāma mādhava ॥ 37 ॥","translation":"“Therefore we are not fit to kill the sons of Dhṛtarāṣṭra, our own kinsmen. For how could we be happy, Mādhava, having killed our own people?”","context":"The conclusion of the argument: the deed is unfitting, and its fruit would not be happiness but its opposite.","words":[["तस्मान्नार्हा","tasmān nārhāḥ","therefore (we are) not fit"],["वयं","vayam","we"],["हन्तुं","hantum","to kill"],["धार्तराष्ट्रान्स्वबान्धवान्","dhārtarāṣṭrān svabāndhavān","the sons of Dhṛtarāṣṭra, our own kinsmen"],["स्वजनं","svajanam","our own people"],["हि","hi","for"],["कथं","katham","how"],["हत्वा","hatvā","having killed"],["सुखिनः","sukhinaḥ","happy"]]},{"ch":2,"v":1,"speaker":"सञ्जय उवाच","text":"सञ्जय उवाच । तं तथा कृपयाऽविष्टमश्रुपूर्णाकुलेक्षणम् । विषीदन्तमिदं वाक्यमुवाच मधुसूदनः ॥ १ ॥","translit":"sañjaya uvāca — taṁ tathā kṛpayāviṣṭam aśrupūrṇākulekṣaṇam । viṣīdantam idaṁ vākyam uvāca madhusūdanaḥ ॥ 1 ॥","translation":"Sañjaya said: To him, thus overcome by pity, his eyes filled with tears and troubled, sinking into despair, Madhusūdana spoke this word.","context":"Chapter 2 opens where Chapter 1 ended: Arjuna collapsed in grief on his chariot seat.","words":[["सञ्जय","sañjayaḥ","Sañjaya"],["उवाच","uvāca","said"],["तं","tam","him (Arjuna)"],["तथा","tathā","thus, in that state"],["कृपयाऽविष्टमश्रुपूर्णाकुलेक्षणम्","kṛpayā 'viṣṭam aśrupūrṇākulekṣaṇam","overcome by pity, his eyes filled with tears and agitated"],["विषीदन्तमिदं","viṣīdantam idam","to him, despondent"],["वाक्यमुवाच","vākyam uvāca","spoke (this) word"],["मधुसूदनः","madhusūdanaḥ","Madhusūdana (Kṛṣṇa)"]]},{"ch":2,"v":15,"speaker":"श्रीभगवान्","text":"यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ । समदुःखसुखं धीरं सोऽमृतत्वाय कल्पते ॥ १५ ॥","translit":"yaṁ hi na vyathayanty ete puruṣaṁ puruṣarṣabha । samaduḥkhasukhaṁ dhīraṁ so 'mṛtatvāya kalpate ॥ 15 ॥","translation":"The man whom these do not trouble, O best of men — the steadfast one, alike in pain and pleasure — he is fit for immortality.","context":"The one whom pleasure and pain cannot shake — equal in both, undisturbed — is the one fit for immortality.","words":[["यं","yam","whom"],["हि","hi","for, indeed"],["न","na","not"],["व्यथयन्त्येते","vyathayanty ete","vyathayanti ete — these trouble"],["पुरुषं","puruṣam","the man"],["पुरुषर्षभ","puruṣarṣabha","O best of men"],["समदुःखसुखं","samaduḥkhasukham","alike in pain and pleasure"],["धीरं","dhīram","the steadfast one"],["सोऽमृतत्वाय","so 'mṛtatvāya","saḥ amṛtatvāya — he, for immortality"]]},{"ch":2,"v":29,"speaker":"श्रीभगवान्","text":"आश्चर्यवत्पश्यति कश्चिदेनमाश्चर्यवद्वदति तथैव चान्यः । आश्चर्यवच्चैनमन्यः श्रृणोति श्रुत्वाप्येनं वेद न चैव कश्चित् ॥ २९ ॥","translit":"āścaryavat paśyati kaścid enam āścaryavad vadati tathaiva cānyaḥ । āścaryavac cainam anyaḥ śṛṇoti śrutvāpy enaṁ veda na caiva kaścit ॥ 29 ॥","translation":"One looks upon it as a wonder; another likewise speaks of it as a wonder; another hears of it as a wonder; and yet, even after hearing, no one knows it at all.","context":"The teaching closes on the rarity of this knowledge: the soul is spoken of, heard of, wondered at — and yet, even hearing of it, almost no one knows it.","words":[["आश्चर्यवत्पश्यति","āścaryavat paśyati","sees as a wonder"],["कश्चिदेनमाश्चर्यवद्वदति","kaścid enam āścaryavad vadati","kaścit enam āścaryavat vadati — someone (sees) it; (another) speaks of it as a wonder"],["तथैव","tathaiva","tathā eva — likewise"],["चान्यः","cānyaḥ","ca anyaḥ — and another"],["आश्चर्यवच्चैनमन्यः","āścaryavac cainam anyaḥ","āścaryavat ca enam anyaḥ — as a wonder, and of it, another"],["श्रृणोति","śṛṇoti","hears"],["श्रुत्वाप्येनं","śrutvāpy enam","śrutvā api enam — even having heard of it"],["वेद","veda","knows"],["न","na","not"]]},{"ch":2,"v":43,"speaker":"श्रीभगवान्","text":"कामात्मानः स्वर्गपरा जन्मकर्मफलप्रदाम् । क्रियाविशेषबहुलां भोगैश्वर्यगतिं प्रति ॥ ४३ ॥","translit":"kāmātmānaḥ svargaparā janmakarmaphalapradām । kriyāviśeṣabahulāṁ bhogaiśvaryagatiṁ prati ॥ 43 ॥","translation":"Full of desires, intent on heaven, (they speak the speech) that yields rebirth as the fruit of action and abounds in rites for the attainment of enjoyment and power.","context":"The sentence runs on: these men are desire itself, aimed at heaven.","words":[["कामात्मानः","kāmātmānaḥ","whose nature is desire"],["स्वर्गपरा","svargaparāḥ","intent on heaven"],["जन्मकर्मफलप्रदाम्","janmakarmaphalapradām","giving birth as the fruit of action"],["क्रियाविशेषबहुलां","kriyāviśeṣabahulām","abounding in particular rites"],["भोगैश्वर्यगतिं","bhogaiśvaryagatim","the course to enjoyment and power"],["प्रति","prati","towards, for"]]},{"ch":2,"v":57,"speaker":"श्रीभगवान्","text":"यः सर्वत्रानभिस्नेहस्तत्तत्प्राप्य शुभाशुभम् । नाभिनन्दति न द्वेष्टि तस्य प्रज्ञा प्रतिष्ठिता ॥ ५७ ॥","translit":"yaḥ sarvatrānabhīsnehas tat tat prāpya śubhāśubham । nābhinandati na dveṣṭi tasya prajñā pratiṣṭhitā ॥ 57 ॥","translation":"He who is everywhere without attachment, who, meeting this or that good or evil, neither rejoices nor hates — his wisdom is established.","context":"Events arrive as good and evil; he meets both without clinging to either — neither greeting the one nor pushing away the other.","words":[["यः","yaḥ","he who"],["सर्वत्रानभिस्नेहस्तत्तत्प्राप्य","sarvatrānabhīsnehas tat tat prāpya","everywhere without attachment, having met this and that"],["शुभाशुभम्","śubhāśubham","good and evil"],["नाभिनन्दति","nābhinandati","na abhinandati — does not rejoice"],["न","na","not"],["द्वेष्टि","dveṣṭi","does he hate"],["तस्य","tasya","his"],["प्रज्ञा","prajñā","wisdom"],["प्रतिष्ठिता","pratiṣṭhitā","is established"]]},{"ch":3,"v":1,"speaker":"अर्जुनः","text":"ज्यायसी चेत्कर्मणस्ते मता बुद्धिर्जनार्दन । तत्किं कर्मणि घोरे मां नियोजयसि केशव ॥ १ ॥","translit":"jyāyasī cet karmaṇas te matā buddhir janārdana । tat kiṁ karmaṇi ghore māṁ niyojayasi keśava ॥ 1 ॥","translation":"If, Janārdana, you hold that knowledge is superior to action, then why, Keśava, do you urge me into this terrible action?","context":"Arjuna opens the chapter with the knot the teaching has tied for him: Kṛṣṇa has praised knowledge above action, yet drives him toward a dreadful deed.","words":[["ज्यायसी","jyāyasī","superior, higher"],["चेत्कर्मणस्ते","cet karmaṇas te","cet karmaṇaḥ te — if, than action, by you"],["मता","matā","is considered, held"],["बुद्धिर्जनार्दन","buddhir janārdana","buddhiḥ janārdana — knowledge, O Janārdana"],["तत्किं","tat kim","then why"],["कर्मणि","karmaṇi","in action"],["घोरे","ghore","in terrible"],["मां","mām","me"],["नियोजयसि","niyojayasi","you engage, you urge"]]},{"ch":3,"v":9,"speaker":"श्रीभगवान्","text":"यज्ञार्थात् कर्मणोऽन्यत्र लोकोऽयं कर्मबन्धनः ।ततदर्थं कर्म कौन्तेय मुक्तसङ्गः समाचर ॥ ९ ॥","translit":"yajñārthāt karmaṇo 'nyatra loko 'yaṁ karmabandhanaḥ । tad artham karma kaunteya muktasaṅgaḥ samācara ॥ 9 ॥","translation":"This world is bound by action other than action done for the sake of sacrifice. Act for that sake, O son of Kuntī, free of attachment.","context":"What makes action a bond is its aim: done for anything but sacrifice, it binds the world.","words":[["यज्ञार्थात्","yajñārthāt","(than action) done for the sake of sacrifice"],["कर्मणोऽन्यत्र","karmaṇo 'nyatra","karmaṇaḥ anyatra — other than action"],["लोकोऽयं","loko 'yam","lokaḥ ayam — this world"],["कर्मबन्धनः","karmabandhanaḥ","bound by action"],["ततदर्थं","tad artham","tat artham — for that sake"],["कर्म","karma","action"],["कौन्तेय","kaunteya","O son of Kuntī"],["मुक्तसङ्गः","muktasaṅgaḥ","free of attachment"],["समाचर","samācara","perform, practise"]]},{"ch":3,"v":17,"speaker":"श्रीभगवान्","text":"यस्त्वात्मरतिरेव स्यादात्मतृप्तश्च मानवः । आत्मन्येव च सन्तुष्टस्तस्य कार्यं न विद्यते ॥ १७ ॥","translit":"yas tv ātmaratir eva syād ātmatṛptaś ca mānavaḥ । ātmany eva ca santuṣṭas tasya kāryaṁ na vidyate ॥ 17 ॥","translation":"But the man who delights only in the Self, is satisfied with the Self, and content in the Self alone — for him there is nothing that must be done.","context":"Now the exception that proves the teaching: one man stands outside the wheel's compulsion — he whose delight, satisfaction and contentment are all in the Self.","words":[["यस्त्वात्मरतिरेव","yas tv ātmaratir eva","yaḥ tu ātmaratiḥ eva — but he who, delighting in the Self alone"],["स्यादात्मतृप्तश्च","syād ātmatṛptaś ca","syāt ātmatṛptaḥ ca — may be, satisfied with the Self, and"],["मानवः","mānavaḥ","the man"],["आत्मन्येव","ātmany eva","ātmani eva — in the Self alone"],["च","ca","and"],["सन्तुष्टस्तस्य","santuṣṭas tasya","santuṣṭaḥ tasya — content, for him"],["कार्यं","kāryam","a duty, what must be done"],["न","na","not"],["विद्यते","vidyate","exists, is found"]]},{"ch":3,"v":25,"speaker":"श्रीभगवान्","text":"सक्ताः कर्मण्यविद्वांसो यथा कुर्वन्ति भारत । कुर्याद्विद्वांस्तथासक्तश्चिकीर्षुर्लोकसंग्रहम् ॥ २५ ॥","translit":"saktāḥ karmaṇy avidvāṁso yathā kurvanti bhārata । kuryād vidvāṁs tathāsaktaś cikīrṣur lokasaṅgraham ॥ 25 ॥","translation":"As the unwise act, attached to action, O Bhārata, so should the wise act, unattached, desiring the holding-together of the world.","context":"The teaching turns from the Lord to every wise man: the work is the same work the attached perform — the difference is invisible, inside.","words":[["सक्ताः","saktāḥ","attached"],["कर्मण्यविद्वांसो","karmaṇy avidvāṁsaḥ","karmaṇi avidvāṁsaḥ — to action, the unwise"],["यथा","yathā","as"],["कुर्वन्ति","kurvanti","they act, they do"],["भारत","bhārata","O Bhārata"],["कुर्याद्विद्वांस्तथासक्तश्चिकीर्षुर्लोकसंग्रहम्","kuryād vidvāṁs tathāsaktaś cikīrṣur lokasaṅgraham","should act, the wise, so, unattached, wishing to bring about, the holding-together of the world"]]},{"ch":3,"v":33,"speaker":"श्रीभगवान्","text":"सदृशं चेष्टते स्वस्याः प्रकृतेर्ज्ञानवानपि । प्रकृतिं यान्ति भूतानि निग्रहः किं करिष्यति ॥ ३३ ॥","translit":"sadṛśaṁ ceṣṭate svasyāḥ prakṛter jñānavān api । prakṛtiṁ yānti bhūtāni nigrahaḥ kiṁ kariṣyati ॥ 33 ॥","translation":"Even the man of knowledge acts in conformity with his own nature. Beings follow their nature; what can restraint accomplish?","context":"A hard saying that sets up the chapter's last movement: nature is stronger than resolve.","words":[["सदृशं","sadṛśam","in conformity, accordingly"],["चेष्टते","ceṣṭate","he acts, he strives"],["स्वस्याः","svasyāḥ","of his own"],["प्रकृतेर्ज्ञानवानपि","prakṛter jñānavān api","prakṛteḥ jñānavān api — with (his) nature, even the man of knowledge"],["प्रकृतिं","prakṛtim","(their) nature"],["यान्ति","yānti","they go, they follow"],["भूतानि","bhūtāni","beings"],["निग्रहः","nigrahaḥ","restraint, repression"],["किं","kim","what"]]},{"ch":4,"v":1,"speaker":"श्रीभगवान्","text":"इमं विवस्वते योगं प्रोक्तवानहमव्ययम् । विवस्वान् मनवे प्राह मनुरिक्ष्वाकवेऽब्रवीत् ॥ १ ॥","translit":"imaṁ vivasvate yogaṁ proktavān aham avyayam । vivasvān manave prāha manur ikṣvākave 'bravīt ॥ 1 ॥","translation":"I taught this imperishable yoga to Vivasvān; Vivasvān declared it to Manu, and Manu spoke it to Ikṣvāku.","context":"Kṛṣṇa opens by giving the teaching a lineage: he himself first spoke this yoga to Vivasvān, the sun, at the dawn of the age, and it passed from seer to seer down to the royal sages.","words":[["इमं","imam","this"],["विवस्वते","vivasvate","to Vivasvān (the sun)"],["योगं","yogam","yoga"],["प्रोक्तवानहमव्ययम्","proktavān aham avyayam","I declared, imperishable"],["विवस्वान्","vivasvān","Vivasvān"],["मनवे","manave","to Manu"],["प्राह","prāha","declared"],["मनुरिक्ष्वाकवेऽब्रवीत्","manur ikṣvākave 'bravīt","Manu, to Ikṣvāku, spoke"]]},{"ch":4,"v":9,"speaker":"श्रीभगवान्","text":"जन्म कर्म च मे दिव्यमेवं यो वेत्ति तत्त्वतः । त्यक्त्वा देहं पुनर्जन्म नैति मामेति सोऽर्जुन ॥ ९ ॥","translit":"janma karma ca me divyam evaṁ yo vetti tattvataḥ । tyaktvā dehaṁ punarjanma naiti mām eti so 'rjuna ॥ 9 ॥","translation":"He who thus knows in truth my divine birth and action — on leaving the body he is not born again; he comes to me, O Arjuna.","context":"The teaching on his births carries a fruit: to know them as divine, as they truly are, is itself liberating — that knower does not return to birth.","words":[["जन्म","janma","birth"],["कर्म","karma","action"],["च","ca","and"],["मे","me","my"],["दिव्यमेवं","divyam evam","divine, thus"],["यो","yaḥ","who"],["वेत्ति","vetti","knows"],["तत्त्वतः","tattvataḥ","in truth"],["त्यक्त्वा","tyaktvā","having left"]]},{"ch":4,"v":17,"speaker":"श्रीभगवान्","text":"कर्मणो ह्यपि बोद्धव्यं बोद्धव्यं च विकर्मणः । अकर्मणश्च बोद्धव्यं गहना कर्मणो गतिः ॥ १७ ॥","translit":"karmaṇo hy api boddhavyaṁ boddhavyaṁ ca vikarmaṇaḥ । akarmaṇaś ca boddhavyaṁ gahanā karmaṇo gatiḥ ॥ 17 ॥","translation":"One should understand action, and one should understand forbidden action, and one should understand inaction as well. Profound is the course of action.","context":"Three things must be told apart — right action, wrong action, and inaction — and the telling is hard: the way of karma is gahana, deep as a thicket.","words":[["कर्मणो","karmaṇaḥ","of action"],["ह्यपि","hy api","hi api — indeed, also"],["बोद्धव्यं","boddhavyam","is to be understood"],["बोद्धव्यं","boddhavyam","is to be understood"],["च","ca","and"],["विकर्मणः","vikarmaṇaḥ","of forbidden action"],["अकर्मणश्च","akarmaṇaś ca","of inaction, and"],["बोद्धव्यं","boddhavyam","is to be understood"],["गहना","gahanā","profound, impenetrable"]]},{"ch":4,"v":25,"speaker":"श्रीभगवान्","text":"दैवमेवापरे यज्ञं योगिनः पर्युपासते । ब्रह्माग्नावपरे यज्ञं यज्ञेनैवोपजुह्वति ॥ २५ ॥","translit":"daivam evāpare yajñaṁ yoginaḥ paryupāsate । brahmāgnāv apare yajñaṁ yajñenaivopajuhvati ॥ 25 ॥","translation":"Some yogins offer sacrifice to the gods alone; others offer sacrifice by sacrifice itself into the fire of Brahman.","context":"Two levels of the same act: sacrifice offered upward to the gods, and sacrifice offered inward, where the offering and the fire are Brahman itself.","words":[["दैवमेवापरे","daivam evāpare","daivam eva apare — to the gods alone, some"],["यज्ञं","yajñam","sacrifice"],["योगिनः","yoginaḥ","yogins"],["पर्युपासते","paryupāsate","worship, offer"],["ब्रह्माग्नावपरे","brahmāgnāv apare","into the fire of Brahman, others"],["यज्ञं","yajñam","sacrifice"],["यज्ञेनैवोपजुह्वति","yajñenaivopajuhvati","yajñena eva upajuhvati — by sacrifice itself, they offer"]]},{"ch":4,"v":33,"speaker":"श्रीभगवान्","text":"श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः परन्तप । सर्वं कर्माखिलं पार्थ ज्ञाने परिसमाप्यते ॥ ३३ ॥","translit":"śreyān dravyamayād yajñāj jñānayajñaḥ parantapa । sarvaṁ karmākhilaṁ pārtha jñāne parisamāpyate ॥ 33 ॥","translation":"Better than the sacrifice of things is the sacrifice of knowledge, O scorcher of foes. All action, without remainder, O Pārtha, is gathered up in knowledge.","context":"The survey is ranked: material offerings stand lowest, knowledge highest — because every action whatsoever ends in knowledge, as rivers end in the sea.","words":[["श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः","śreyān dravyamayād yajñāj jñānayajñaḥ","better, than the sacrifice of things, the sacrifice of knowledge"],["परन्तप","parantapa","O scorcher of foes"],["सर्वं","sarvam","all"],["कर्माखिलं","karmākhilam","action, in its entirety"],["पार्थ","pārtha","O Pārtha"],["ज्ञाने","jñāne","in knowledge"],["परिसमाप्यते","parisamāpyate","is gathered up, culminates"]]},{"ch":5,"v":1,"speaker":"अर्जुनः","text":"संन्यासं कर्मणां कृष्ण पुनर्योगं च शंससि । यच्छ्रेय एतयोरेकं तन्मे ब्रूहि सुनिश्चितम् ॥ १ ॥","translit":"sannyāsaṁ karmaṇāṁ kṛṣṇa punar yogaṁ ca śaṁsasi । yac chreya etayor ekaṁ tan me brūhi suniścitam ॥ 1 ॥","translation":"You praise renunciation of actions, Kṛṣṇa, and again you praise yoga. Tell me with certainty the one of these two that is the better.","context":"Arjuna opens the chapter with the contradiction he hears in the teaching: renunciation praised in one breath, action in the next.","words":[["संन्यासं","sannyāsam","renunciation"],["कर्मणां","karmaṇām","of actions"],["कृष्ण","kṛṣṇa","O Kṛṣṇa"],["पुनर्योगं","punar yogam","again, yoga"],["च","ca","and"],["शंससि","śaṁsasi","you praise"],["यच्छ्रेय","yac chreyaḥ","yat śreyaḥ — which, the better"],["एतयोरेकं","etayor ekam","of these two, the one"],["तन्मे","tan me","that, to me"]]},{"ch":5,"v":6,"speaker":"श्रीभगवान्","text":"संन्यासस्तु महाबाहो दुःखमाप्तुमयोगतः । योगयुक्तो मुनिर्ब्रह्म नचिरेणाधिगच्छति ॥ ६ ॥","translit":"sannyāsas tu mahābāho duḥkham āptum ayogataḥ । yogayukto munir brahma nacireṇādhigacchati ॥ 6 ॥","translation":"But renunciation, O mighty-armed, is hard to attain without yoga. The sage joined to yoga reaches Brahman without delay.","context":"Here is the practical reason action ranks first: bare renunciation, attempted without the discipline of yoga, is painful and rarely won.","words":[["संन्यासस्तु","sannyāsas tu","but renunciation"],["महाबाहो","mahābāho","O mighty-armed"],["दुःखमाप्तुमयोगतः","duḥkham āptum ayogataḥ","painful to attain, without yoga"],["योगयुक्तो","yogayuktaḥ","joined to yoga"],["मुनिर्ब्रह्म","munir brahma","the sage, Brahman"],["नचिरेणाधिगच्छति","nacireṇādhigacchati","na cireṇa adhigacchati — reaches without delay"]]},{"ch":5,"v":11,"speaker":"श्रीभगवान्","text":"कायेन मनसा बुद्ध्या केवलैरिन्द्रियैरपि । योगिनः कर्म कुर्वन्ति सङ्गं त्यक्त्वाऽऽत्मशुद्धये ॥ ११ ॥","translit":"kāyena manasā buddhyā kevalair indriyair api । yoginaḥ karma kurvanti saṅgaṁ tyaktvātmaśuddhaye ॥ 11 ॥","translation":"With body, mind and intellect, and even with the senses alone, the yogins perform action, abandoning attachment, for the purification of the self.","context":"Every instrument of action — body, mind, intellect, senses — can be used the yogin's way: fully engaged, yet unattached, so that the action itself becomes a cleansing.","words":[["कायेन","kāyena","with the body"],["मनसा","manasā","with the mind"],["बुद्ध्या","buddhyā","with the intellect"],["केवलैरिन्द्रियैरपि","kevalair indriyair api","with the mere senses, also"],["योगिनः","yoginaḥ","the yogins"],["कर्म","karma","action"],["कुर्वन्ति","kurvanti","perform"],["सङ्गं","saṅgam","attachment"],["त्यक्त्वाऽऽत्मशुद्धये","tyaktvātmaśuddhaye","tyaktvā ātmaśuddhaye — having abandoned, for self-purification"]]},{"ch":5,"v":16,"speaker":"श्रीभगवान्","text":"ज्ञानेन तु तदज्ञानं येषां नाशितमात्मनः । तेषामादित्यवज्ज्ञानं प्रकाशयति तत्परम् ॥ १६ ॥","translit":"jñānena tu tad ajñānaṁ yeṣāṁ nāśitam ātmanaḥ । teṣām ādityavaj jñānaṁ prakāśayati tat param ॥ 16 ॥","translation":"But for those whose ignorance of the Self is destroyed by knowledge, their knowledge, like the sun, illumines that Supreme.","context":"The covering can be removed.","words":[["ज्ञानेन","jñānena","by knowledge"],["तु","tu","but"],["तदज्ञानं","tad ajñānam","that ignorance"],["येषां","yeṣām","of whom"],["नाशितमात्मनः","nāśitam ātmanaḥ","is destroyed, of the Self"],["तेषामादित्यवज्ज्ञानं","teṣām ādityavaj jñānam","their, sun-like, knowledge"],["प्रकाशयति","prakāśayati","illumines"],["तत्परम्","tat param","that Supreme"]]},{"ch":5,"v":21,"speaker":"श्रीभगवान्","text":"बाह्यस्पर्शेष्वसक्तात्मा विन्दत्यात्मनि यत्सुखम् । स ब्रह्मयोगयुक्तात्मा सुखमक्षयमश्नुते ॥ २१ ॥","translit":"bāhyasparśeṣv asaktātmā vindaty ātmani yat sukham । sa brahmayogayuktātmā sukham akṣayam aśnute ॥ 21 ॥","translation":"Unattached in self to external contacts, he finds the joy that is in the Self. His self united with Brahman, he enjoys undecaying joy.","context":"Joy moves address: no longer hunted in outer contacts, it is found in the Self.","words":[["बाह्यस्पर्शेष्वसक्तात्मा","bāhyasparśeṣv asaktātmā","unattached in self to external contacts"],["विन्दत्यात्मनि","vindaty ātmani","finds, in the Self"],["यत्सुखम्","yat sukham","which joy"],["स","saḥ","he"],["ब्रह्मयोगयुक्तात्मा","brahmayogayuktātmā","whose self is united with Brahman"],["सुखमक्षयमश्नुते","sukham akṣayam aśnute","enjoys undecaying joy"]]},{"ch":6,"v":1,"speaker":"श्रीभगवान्","text":"अनाश्रितः कर्मफलं कार्यं कर्म करोति यः । स संन्यासी च योगी च न निरग्निर्न चाक्रियः ॥ १ ॥","translit":"anāśritaḥ karmaphalaṁ kāryaṁ karma karoti yaḥ । sa sannyāsī ca yogī ca na niragnir na cākriyaḥ ॥ 1 ॥","translation":"Whoever performs the action that ought to be done without depending on its fruit — he is a renouncer and a yogin; not the one who has merely given up the sacred fire, nor the one who does nothing.","context":"The chapter on meditation opens by redefining its two key figures: the true renouncer and the true yogin are the same person — the one who does his duty without leaning on its fruit.","words":[["अनाश्रितः","anāśritaḥ","without depending on, not resorting to"],["कर्मफलं","karmaphalam","the fruit of action"],["कार्यं","kāryam","that ought to be done"],["कर्म","karma","action"],["करोति","karoti","performs, does"],["यः","yaḥ","who"],["स","saḥ","he"],["संन्यासी","sannyāsī","a renouncer"],["च","ca","and, both"]]},{"ch":6,"v":10,"speaker":"श्रीभगवान्","text":"योगी युञ्जीत सततमात्मानं रहसि स्थितः । एकाकी यतचित्तात्मा निराशीरपरिग्रहः ॥ १० ॥","translit":"yogī yuñjīta satatam ātmānaṁ rahasi sthitaḥ । ekākī yatacittātmā nirāśīr aparigrahaḥ ॥ 10 ॥","translation":"The yogin should constantly concentrate his mind, remaining in a secluded place, alone, his thought and self controlled, free of longing and free of possessions.","context":"The chapter turns from portrait to practice.","words":[["योगी","yogī","the yogin"],["युञ्जीत","yuñjīta","should concentrate, should unite"],["सततमात्मानं","satatam ātmānam","constantly, the mind (self)"],["रहसि","rahasi","in a secluded place"],["स्थितः","sthitaḥ","remaining, seated"],["एकाकी","ekākī","alone"],["यतचित्तात्मा","yatacittātmā","whose thought and self are controlled"],["निराशीरपरिग्रहः","nirāśīr aparigrahaḥ","free of longing, free of possessions"]]},{"ch":6,"v":19,"speaker":"श्रीभगवान्","text":"यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता । योगिनो यतचित्तस्य युञ्जतो योगमात्मनः ॥ १९ ॥","translit":"yathā dīpo nivātastho neṅgate sopamā smṛtā । yogino yatacittasya yuñjato yogam ātmanaḥ ॥ 19 ॥","translation":"As a lamp in a windless place does not flicker — that is the comparison handed down for the yogin of controlled mind, practising yoga of the self.","context":"The chapter's most famous image: the flame that needs no shelter because there is no wind.","words":[["यथा","yathā","as, just as"],["दीपो","dīpaḥ","a lamp"],["निवातस्थो","nivātasthaḥ","standing in a windless place"],["नेङ्गते","neṅgate","na iṅgate — does not flicker"],["सोपमा","sopamā","sā upamā — that comparison"],["स्मृता","smṛtā","is handed down, is remembered"],["योगिनो","yoginaḥ","of the yogin"],["यतचित्तस्य","yatacittasya","of controlled mind"],["युञ्जतो","yuñjataḥ","practising, concentrating"]]},{"ch":6,"v":28,"speaker":"श्रीभगवान्","text":"युञ्जन्नेवं सदाऽऽत्मानं योगी विगतकल्मषः । सुखेन ब्रह्मसंस्पर्शमत्यन्तं सुखमश्नुते ॥ २८ ॥","translit":"yuñjann evaṁ sadātmānaṁ yogī vigatakalmaṣaḥ । sukhena brahmasaṁsparśam atyantaṁ sukham aśnute ॥ 28 ॥","translation":"The yogin, free of stain, ever concentrating his mind thus, effortlessly enjoys the infinite bliss of contact with Brahman.","context":"The same sitting, continued: what was effort becomes ease.","words":[["युञ्जन्नेवं","yuñjann evam","yuñjan evam — concentrating, thus"],["सदाऽऽत्मानं","sadātmānam","sadā ātmānam — ever, the mind"],["योगी","yogī","the yogin"],["विगतकल्मषः","vigatakalmaṣaḥ","whose stain has gone"],["सुखेन","sukhena","with ease, effortlessly"],["ब्रह्मसंस्पर्शमत्यन्तं","brahmasaṁsparśam atyantam","of contact with Brahman, infinite"],["सुखमश्नुते","sukham aśnute","he enjoys bliss"]]},{"ch":6,"v":37,"speaker":"अर्जुनः","text":"अयतिः श्रद्धयोपेतो योगाच्चलितमानसः । अप्राप्य योगसंसिद्धिं कां गतिं कृष्ण गच्छति ॥ ३७ ॥","translit":"ayatiḥ śraddhayopeto yogāc calitamānasaḥ । aprāpya yogasaṁsiddhiṁ kāṁ gatiṁ kṛṣṇa gacchati ॥ 37 ॥","translation":"One who has faith but does not strive, whose mind has wandered from yoga — failing to reach perfection in yoga, what path does he tread, O Kṛṣṇa?","context":"Arjuna asks the question every beginner fears to ask: what happens to the one who believed, began, and fell away unfinished?","words":[["अयतिः","ayatiḥ","one who does not strive, unstriving"],["श्रद्धयोपेतो","śraddhayopetaḥ","endowed with faith"],["योगाच्चलितमानसः","yogāc calitamānasaḥ","yogāt calitamānasaḥ — from yoga, whose mind has wandered"],["अप्राप्य","aprāpya","not having attained"],["योगसंसिद्धिं","yogasaṁsiddhim","perfection in yoga"],["कां","kām","what, which"],["गतिं","gatim","path, destination"],["कृष्ण","kṛṣṇa","O Kṛṣṇa"],["गच्छति","gacchati","does he go to, tread"]]},{"ch":7,"v":1,"speaker":"श्रीभगवान्","text":"मय्यासक्तमनाः पार्थ योगं युञ्जन्मदाश्रयः । असंशयं समग्रं मां यथा ज्ञास्यसि तच्छृणु ॥ १ ॥","translit":"mayy āsaktamanāḥ pārtha yogaṁ yuñjan madāśrayaḥ । asaṁśayaṁ samagraṁ māṁ yathā jñāsyasi tac chṛṇu ॥ 1 ॥","translation":"With your mind attached to Me, O Pārtha, practising yoga and taking refuge in Me — hear how you shall know Me, without doubt and in full.","context":"The chapter of knowledge and realised wisdom opens with a promise: not partial knowledge but the whole — Kṛṣṇa is to be known asaṁśayam, without a shadow of doubt, by the mind that clings to him and rests in him.","words":[["मय्यासक्तमनाः","mayy āsaktamanāḥ","mayi āsaktamanāḥ — with mind attached to Me"],["पार्थ","pārtha","O Pārtha, O Arjuna"],["योगं","yogam","yoga"],["युञ्जन्मदाश्रयः","yuñjan madāśrayaḥ","practising, taking refuge in Me"],["असंशयं","asaṁśayam","without doubt"],["समग्रं","samagram","in full, wholly"],["मां","mām","Me"],["यथा","yathā","how, in what way"],["ज्ञास्यसि","jñāsyasi","you shall know"]]},{"ch":7,"v":7,"speaker":"श्रीभगवान्","text":"मत्तः परतरं नान्यत्किञ्चिदस्ति धनञ्जय । मयि सर्वमिदं प्रोतं सूत्रे मणिगणा इव ॥ ७ ॥","translit":"mattaḥ parataraṁ nānyat kiñcid asti dhanañjaya । mayi sarvam idaṁ protaṁ sūtre maṇigaṇā iva ॥ 7 ॥","translation":"There is nothing whatsoever higher than Me, O Dhanañjaya. All this is strung on Me, like a row of gems on a thread.","context":"The chapter's most famous image: the universe is a necklace, and the Lord is its thread — unseen inside every gem, yet the one thing that holds them all together.","words":[["मत्तः","mattaḥ","than Me, beyond Me"],["परतरं","parataram","higher, superior"],["नान्यत्किञ्चिदस्ति","nānyat kiñcid asti","na anyat kiñcit asti — not another, anything, exists"],["धनञ्जय","dhanañjaya","O Dhanañjaya, O Arjuna"],["मयि","mayi","in Me, on Me"],["सर्वमिदं","sarvam idam","all, this"],["प्रोतं","protam","is strung, is threaded"],["सूत्रे","sūtre","on a thread"],["मणिगणा","maṇigaṇāḥ","rows of gems, clusters of jewels"]]},{"ch":7,"v":13,"speaker":"श्रीभगवान्","text":"त्रिभिर्गुणमयैर्भावैरेभिः सर्वमिदं जगत् । मोहितं नाभिजानाति मामेभ्यः परमव्ययम् ॥ १३ ॥","translit":"tribhir guṇamayair bhāvair ebhiḥ sarvam idaṁ jagat । mohitaṁ nābhijānāti māmebhyaḥ param avyayam ॥ 13 ॥","translation":"Deluded by these three states made of the guṇas, this whole world does not know Me — beyond them, imperishable.","context":"Why the thread stays unseen: the world's mind is bewildered by the very states the guṇas compose, so it never looks past them to the one who stands beyond them, undecaying.","words":[["त्रिभिर्गुणमयैर्भावैरेभिः","tribhir guṇamayair bhāvair ebhiḥ","by the three, made of the guṇas, states, these"],["सर्वमिदं","sarvam idam","all, this"],["जगत्","jagat","world"],["मोहितं","mohitam","deluded, bewildered"],["नाभिजानाति","nābhijānāti","na abhijānāti — does not know"],["मामेभ्यः","mām ebhyaḥ","Me, beyond these"],["परमव्ययम्","param avyayam","supreme, imperishable"]]},{"ch":7,"v":19,"speaker":"श्रीभगवान्","text":"बहूनां जन्मनामन्ते ज्ञानवान्मां प्रपद्यते । वासुदेवः सर्वमिति स महात्मा सुदुर्लभः ॥ १९ ॥","translit":"bahūnāṁ janmanām ante jñānavān māṁ prapadyate । vāsudevaḥ sarvam iti sa mahātmā sudurlabhaḥ ॥ 19 ॥","translation":"At the end of many births, the man of knowledge takes refuge in Me — 'Vāsudeva is all,' thus (he knows); that great soul is very hard to find.","context":"The jñānin's knowledge is given its content and its timescale: after many births he arrives at the one sentence — Vāsudeva is all.","words":[["बहूनां","bahūnām","of many"],["जन्मनामन्ते","janmanām ante","of births, at the end"],["ज्ञानवान्मां","jñānavān mām","the man of knowledge, to Me"],["प्रपद्यते","prapadyate","takes refuge, surrenders"],["वासुदेवः","vāsudevaḥ","Vāsudeva, Kṛṣṇa"],["सर्वमिति","sarvam iti","all, thus"],["स","saḥ","that (one)"],["महात्मा","mahātmā","great soul"],["सुदुर्लभः","sudurlabhaḥ","very hard to find, exceedingly rare"]]},{"ch":7,"v":25,"speaker":"श्रीभगवान्","text":"नाहं प्रकाशः सर्वस्य योगमायासमावृतः । मूढोऽयं नाभिजानाति लोको मामजमव्ययम् ॥ २५ ॥","translit":"nāhaṁ prakāśaḥ sarvasya yogamāyāsamāvṛtaḥ । mūḍho 'yaṁ nābhijānāti loko mām ajam avyayam ॥ 25 ॥","translation":"I am not manifest to all, veiled by My yoga-māyā; this deluded world does not know Me — unborn, imperishable.","context":"The veil is named again, now as yoga-māyā — the Lord's own power of concealment.","words":[["नाहं","nāham","na aham — not, I"],["प्रकाशः","prakāśaḥ","manifest, revealed"],["सर्वस्य","sarvasya","to all, of everyone"],["योगमायासमावृतः","yogamāyāsamāvṛtaḥ","veiled by yoga-māyā"],["मूढोऽयं","mūḍho 'yam","mūḍhaḥ ayam — deluded, this"],["नाभिजानाति","nābhijānāti","na abhijānāti — does not know"],["लोको","lokaḥ","the world, people"],["मामजमव्ययम्","mām ajam avyayam","Me, unborn, imperishable"]]},{"ch":8,"v":1,"speaker":"अर्जुनः","text":"किं तद्ब्रह्म किमध्यात्मं किं कर्म पुरुषोत्तम । अधिभूतं च किं प्रोक्तमधिदैवं किमुच्यते ॥ १ ॥","translit":"kiṁ tad brahma kim adhyātmaṁ kiṁ karma puruṣottama । adhibhūtaṁ ca kiṁ proktam adhidaivaṁ kim ucyate ॥ 1 ॥","translation":"What is that Brahman, what is the adhyātma, what is karma, O best of men? And what is said to be the adhibhūta, and what is called the adhidaiva?","context":"Chapter 7 closed with three terms left unexplained — adhibhūta, adhidaiva, adhiyajña — and Arjuna opens this chapter by asking about all of them, and about Brahman, the Self and action besides.","words":[["किं","kim","what"],["तद्ब्रह्म","tad brahma","that, Brahman"],["किमध्यात्मं","kim adhyātmaṁ","what, the adhyātma (the Self in the body)"],["किं","kim","what"],["कर्म","karma","action"],["पुरुषोत्तम","puruṣottama","O best of men"],["अधिभूतं","adhibhūtam","the adhibhūta (the realm of beings)"],["च","ca","and"],["किं","kim","what"]]},{"ch":8,"v":6,"speaker":"श्रीभगवान्","text":"यं यं वापि स्मरन्भावं त्यजत्यन्ते कलेवरम् । तं तमेवैति कौन्तेय सदा तद्भावभावितः ॥ ६ ॥","translit":"yaṁ yaṁ vāpi smaran bhāvaṁ tyajaty ante kalevaram । taṁ tamevaiti kaunteya sadā tadbhāvabhāvitaḥ ॥ 6 ॥","translation":"Whatever state of being one remembers while leaving the body at the end, that very state one attains, O son of Kuntī — having always been absorbed in that state.","context":"The law stated in full generality: the remembered object becomes the destination.","words":[["यं","yam","whatever"],["यं","yam","whatever"],["वापि","vāpi","vā api — or, also"],["स्मरन्भावं","smaran bhāvam","remembering, the state of being"],["त्यजत्यन्ते","tyajaty ante","tyajati ante — leaves, at the end"],["कलेवरम्","kalevaram","the body"],["तं","tam","that"],["तमेवैति","tam evaiti","tam eva eti — that, alone, he attains"],["कौन्तेय","kaunteya","O son of Kuntī"]]},{"ch":8,"v":11,"speaker":"श्रीभगवान्","text":"यदक्षरं वेदविदो वदन्ति विशन्ति यद्यतयो वीतरागाः । यदिच्छन्तो ब्रह्मचर्यं चरन्ति तत्ते पदं संग्रहेण प्रवक्ष्ये ॥ ११ ॥","translit":"yad akṣaraṁ vedavido vadanti viśanti yad yatayo vītarāgāḥ । yad icchanto brahmacaryaṁ caranti tat te padaṁ saṁgraheṇa pravakṣye ॥ 11 ॥","translation":"The state which knowers of the Veda call the Imperishable, into which the striving ascetics, freed from passion, enter, and desiring which men practise brahmacarya — that state I shall declare to you in brief.","context":"A new name for the goal: akṣara, the Imperishable — what the Veda-knowers announce, what passionless strivers enter, what celibate students discipline their lives to reach.","words":[["यदक्षरं","yad akṣaram","which, the Imperishable"],["वेदविदो","vedavidaḥ","the knowers of the Veda"],["वदन्ति","vadanti","they declare"],["विशन्ति","viśanti","they enter"],["यद्यतयो","yad yatayaḥ","which, the striving ascetics"],["वीतरागाः","vītarāgāḥ","freed from passion"],["यदिच्छन्तो","yad icchantaḥ","which, desiring"],["ब्रह्मचर्यं","brahmacaryam","brahmacarya, the disciplined student life"],["चरन्ति","caranti","they practise"]]},{"ch":8,"v":16,"speaker":"श्रीभगवान्","text":"आब्रह्मभुवनाल्लोकाः पुनरावर्तिनोऽर्जुन । मामुपेत्य तु कौन्तेय पुनर्जन्म न विद्यते ॥ १६ ॥","translit":"ābrahmabhuvanāl lokāḥ punarāvartino 'rjuna । mām upetya tu kaunteya punarjanma na vidyate ॥ 16 ॥","translation":"All worlds, up to the world of Brahmā, are subject to return, O Arjuna. But on reaching Me, O son of Kuntī, there is no rebirth.","context":"The exception is measured against the whole cosmos: even Brahmā's world, the highest address in the universe, is punarāvartin — its residents come back.","words":[["आब्रह्मभुवनाल्लोकाः","ābrahmabhuvanāl lokāḥ","up to Brahmā's world, the worlds"],["पुनरावर्तिनोऽर्जुन","punarāvartino 'rjuna","subject to return, O Arjuna"],["मामुपेत्य","mām upetya","Me, having attained"],["तु","tu","but"],["कौन्तेय","kaunteya","O son of Kuntī"],["पुनर्जन्म","punarjanma","rebirth"],["न","na","not"],["विद्यते","vidyate","exists, is found"]]},{"ch":8,"v":21,"speaker":"श्रीभगवान्","text":"अव्यक्तोऽक्षर इत्युक्तस्तमाहुः परमां गतिम् । यं प्राप्य न निवर्तन्ते तद्धाम परमं मम ॥ २१ ॥","translit":"avyakto 'kṣara ity uktas tam āhuḥ paramāṁ gatim । yaṁ prāpya na nivartante tad dhāma paramaṁ mama ॥ 21 ॥","translation":"That unmanifest, called the Imperishable — that they declare the supreme goal. Having reached it, none return; that is My supreme abode.","context":"The eternal Unmanifest gets its names: avyakta, akṣara, and paramā gati, the supreme goal — and its address: tad dhāma paramaṁ mama, that is My highest home.","words":[["अव्यक्तोऽक्षर","avyakto 'kṣaraḥ","the unmanifest, the Imperishable"],["इत्युक्तस्तमाहुः","ity uktas tam āhuḥ","thus, is called, that, they declare"],["परमां","paramām","the supreme"],["गतिम्","gatim","goal"],["यं","yam","which"],["प्राप्य","prāpya","having reached"],["न","na","not"],["निवर्तन्ते","nivartante","they return"],["तद्धाम","tad dhāma","that, the abode"]]},{"ch":9,"v":1,"speaker":"श्रीभगवान्","text":"इदं तु ते गुह्यतमं प्रवक्ष्याम्यनसूयवे । ज्ञानं विज्ञानसहितं यज्ज्ञात्वा मोक्ष्यसेऽशुभात् ॥ १ ॥","translit":"idaṁ tu te guhyatamaṁ pravakṣyāmy anasūyave । jñānaṁ vijñānasahitaṁ yaj jñātvā mokṣyase 'śubhāt ॥ 1 ॥","translation":"This most secret knowledge, together with its realisation, I shall now declare to you who are free from envy — knowing which, you shall be freed from all evil.","context":"The royal chapter opens with a confidence: the guhyatama, the secret of secrets, is given not to the clever but to the anasūyu — the one without the fault-finding eye.","words":[["इदं","idam","this"],["तु","tu","but, now"],["ते","te","to you"],["गुह्यतमं","guhyatamam","the most secret"],["प्रवक्ष्याम्यनसूयवे","pravakṣyāmy anasūyave","pravakṣyāmi anasūyave — I shall declare, to the one free from envy"],["ज्ञानं","jñānam","knowledge"],["विज्ञानसहितं","vijñānasahitam","together with realisation"],["यज्ज्ञात्वा","yaj jñātvā","yat jñātvā — which, having known"],["मोक्ष्यसेऽशुभात्","mokṣyase 'śubhāt","mokṣyase aśubhāt — you shall be freed, from evil"]]},{"ch":9,"v":7,"speaker":"श्रीभगवान्","text":"सर्वभूतानि कौन्तेय प्रकृतिं यान्ति मामिकाम् । कल्पक्षये पुनस्तानि कल्पादौ विसृजाम्यहम् ॥ ७ ॥","translit":"sarvabhūtāni kaunteya prakṛtiṁ yānti māmikām । kalpakṣaye punas tāni kalpādau visṛjāmy aham ॥ 7 ॥","translation":"All beings, O son of Kuntī, pass into My prakṛti at the end of the kalpa; at the beginning of the kalpa I send them forth again.","context":"The cosmic rhythm behind the paradox: at kalpa-kṣaya everything resolves into his prakṛti, nature held in him; at kalpa-ādi he emits it again.","words":[["सर्वभूतानि","sarvabhūtāni","all beings"],["कौन्तेय","kaunteya","O son of Kuntī"],["प्रकृतिं","prakṛtim","prakṛti, nature"],["यान्ति","yānti","they pass into"],["मामिकाम्","māmikām","My, Mine"],["कल्पक्षये","kalpakṣaye","at the end of the kalpa"],["पुनस्तानि","punas tāni","again, them"],["कल्पादौ","kalpādau","at the beginning of the kalpa"],["विसृजाम्यहम्","visṛjāmy aham","visṛjāmi aham — I send forth, I"]]},{"ch":9,"v":13,"speaker":"श्रीभगवान्","text":"महात्मानस्तु मां पार्थ दैवीं प्रकृतिमाश्रिताः । भजन्त्यनन्यमनसो ज्ञात्वा भूतादिमव्ययम् ॥ १३ ॥","translit":"mahātmānas tu māṁ pārtha daivīṁ prakṛtim āśritāḥ । bhajanty ananyamanaso jñātvā bhūtādim avyayam ॥ 13 ॥","translation":"But the great souls, O Pārtha, who have taken refuge in the divine nature, worship Me with minds turned to nothing else — knowing Me as the imperishable source of beings.","context":"The counter-portrait: mahātmans, great souls, sheltered in the daivī prakṛti, the divine nature.","words":[["महात्मानस्तु","mahātmānas tu","the great souls, but"],["मां","mām","Me"],["पार्थ","pārtha","O Pārtha"],["दैवीं","daivīm","divine"],["प्रकृतिमाश्रिताः","prakṛtim āśritāḥ","nature, having taken refuge in"],["भजन्त्यनन्यमनसो","bhajanty ananyamanasaḥ","bhajanti ananyamanasaḥ — they worship, with minds on nothing else"],["ज्ञात्वा","jñātvā","having known"],["भूतादिमव्ययम्","bhūtādim avyayam","bhūtādim avyayam — the source of beings, the imperishable"]]},{"ch":9,"v":19,"speaker":"श्रीभगवान्","text":"तपाम्यहमहं वर्षं निगृह्णाम्युत्सृजामि च । अमृतं चैव मृत्युश्च सदसच्चाहमर्जुन ॥ १९ ॥","translit":"tapāmy aham ahaṁ varṣaṁ nigṛhṇāmy utsṛjāmi ca । amṛtaṁ caiva mṛtyuś ca sad asac cāham arjuna ॥ 19 ॥","translation":"I give the heat; I hold back the rain and I pour it forth. I am immortality, and I am death; being and non-being am I, O Arjuna.","context":"The litany turns to the weather of the world: he scorches as the sun, withholds the rain and releases it.","words":[["तपाम्यहमहं","tapāmy aham aham","tapāmi aham aham — I give heat, I, I"],["वर्षं","varṣam","the rain"],["निगृह्णाम्युत्सृजामि","nigṛhṇāmy utsṛjāmi","nigṛhṇāmi utsṛjāmi — I hold back, I pour forth"],["च","ca","and"],["अमृतं","amṛtam","immortality"],["चैव","caiva","ca eva — and, indeed"],["मृत्युश्च","mṛtyuś ca","death, and"],["सदसच्चाहमर्जुन","sad asac cāham arjuna","sat asat ca aham arjuna — being, non-being, and, I, O Arjuna"]]},{"ch":9,"v":25,"speaker":"श्रीभगवान्","text":"यान्ति देवव्रता देवान् पितृ़न्यान्ति पितृव्रताः । भूतानि यान्ति भूतेज्या यान्ति मद्याजिनोऽपि माम् ॥ २५ ॥","translit":"yānti devavratā devān pitṝn yānti pitṛvratāḥ । bhūtāni yānti bhūtejyā yānti madyājino 'pi mām ॥ 25 ॥","translation":"The worshippers of the gods go to the gods; the worshippers of the ancestors go to the ancestors; the worshippers of spirits go to the spirits; and My worshippers too come to Me.","context":"The law beneath it all is simple address-matching: the offering arrives at the address it bears.","words":[["यान्ति","yānti","they go"],["देवव्रता","devavratāḥ","the worshippers of the gods"],["देवान्","devān","to the gods"],["पितृ़न्यान्ति","pitṝn yānti","to the ancestors, they go"],["पितृव्रताः","pitṛvratāḥ","the worshippers of the ancestors"],["भूतानि","bhūtāni","to the spirits"],["यान्ति","yānti","they go"],["भूतेज्या","bhūtejyāḥ","the worshippers of spirits"],["यान्ति","yānti","they go"]]},{"ch":10,"v":1,"speaker":"श्रीभगवान्","text":"भूय एव महाबाहो श्रृणु मे परमं वचः । यत्तेऽहं प्रीयमाणाय वक्ष्यामि हितकाम्यया ॥ १ ॥","translit":"bhūya eva mahābāho śṛṇu me paramaṁ vacaḥ । yat te 'haṁ prīyamāṇāya vakṣyāmi hitakāmyayā ॥ 1 ॥","translation":"Once more, O mighty-armed one, hear My supreme word — which I shall speak to you who love Me, from a desire for your welfare.","context":"The chapter of the vibhūtis, the Lord's glories, opens with bhūyaḥ eva — once again.","words":[["भूय","bhūyaḥ","once more, again"],["एव","eva","indeed"],["महाबाहो","mahābāho","O mighty-armed one"],["श्रृणु","śṛṇu","hear"],["मे","me","My"],["परमं","paramam","supreme"],["वचः","vacaḥ","word, speech"],["यत्तेऽहं","yat te 'ham","yat te aham — which, to you, I"],["प्रीयमाणाय","prīyamāṇāya","to you who are delighted, who love"]]},{"ch":10,"v":9,"speaker":"श्रीभगवान्","text":"मच्चित्ता मद्गतप्राणा बोधयन्तः परस्परम् । कथयन्तश्च मां नित्यं तुष्यन्ति च रमन्ति च ॥ ९ ॥","translit":"maccittā madgataprāṇā bodhayantaḥ parasparam । kathayantaś ca māṁ nityaṁ tuṣyanti ca ramanti ca ॥ 9 ॥","translation":"With their minds on Me and their lives surrendered to Me, enlightening one another and always speaking of Me, they are content and they rejoice.","context":"What the worship of the wise looks like from outside: mac-cittāḥ — minds resting on him; mad-gata-prāṇāḥ — the very breath gone to him.","words":[["मच्चित्ता","maccittāḥ","with minds on Me"],["मद्गतप्राणा","madgataprāṇāḥ","with lives (breaths) gone to Me, surrendered to Me"],["बोधयन्तः","bodhayantaḥ","enlightening, awakening"],["परस्परम्","parasparam","one another"],["कथयन्तश्च","kathayantaś ca","telling of, speaking (of Me), and"],["मां","mām","Me"],["नित्यं","nityam","always, constantly"],["तुष्यन्ति","tuṣyanti","they are content, they are satisfied"],["च","ca","and"]]},{"ch":10,"v":17,"speaker":"अर्जुनः","text":"कथं विद्यामहं योगिंस्त्वां सदा परिचिन्तयन् । केषु केषु च भावेषु चिन्त्योऽसि भगवन्मया ॥ १७ ॥","translit":"kathaṁ vidyām ahaṁ yogiṁs tvāṁ sadā paricintayan । keṣu keṣu ca bhāveṣu cintyo 'si bhagavan mayā ॥ 17 ॥","translation":"How shall I know You, O Yogin, ever meditating on You? And in which several forms, O Lord, are You to be meditated on by me?","context":"The practical question behind the request for the list: meditation needs an object.","words":[["कथं","katham","how"],["विद्यामहं","vidyām aham","I shall know, I"],["योगिंस्त्वां","yogiṁs tvām","O Yogin, You"],["सदा","sadā","always, ever"],["परिचिन्तयन्","paricintayan","meditating fully, contemplating"],["केषु","keṣu","in which"],["केषु","keṣu","in which"],["च","ca","and"],["भावेषु","bhāveṣu","forms, states of being"]]},{"ch":10,"v":25,"speaker":"श्रीभगवान्","text":"महर्षीणां भृगुरहं गिरामस्म्येकमक्षरम् । यज्ञानां जपयज्ञोऽस्मि स्थावराणां हिमालयः ॥ २५ ॥","translit":"maharṣīṇāṁ bhṛgur ahaṁ girām asmy ekam akṣaram । yajñānāṁ japayajño 'smi sthāvarāṇāṁ himālayaḥ ॥ 25 ॥","translation":"Of the great sages I am Bhṛgu; of speech I am the single syllable. Of sacrifices I am the sacrifice of japa; of immovable things I am the Himālaya.","context":"Bhṛgu among the maharṣis; then a descent in scale that is also an ascent: among all gir, all speech, the ekam akṣaram — the one syllable, Om.","words":[["महर्षीणां","maharṣīṇām","of the great sages"],["भृगुरहं","bhṛgur aham","Bhṛgu, I"],["गिरामस्म्येकमक्षरम्","girām asmy ekam akṣaram","girām asmi ekam akṣaram — of speech, I am, the single syllable (Om)"],["यज्ञानां","yajñānām","of sacrifices"],["जपयज्ञोऽस्मि","japayajño 'smi","japayajñaḥ asmi — the japa-sacrifice, I am"],["स्थावराणां","sthāvarāṇām","of immovable things"],["हिमालयः","himālayaḥ","the Himālaya"]]},{"ch":10,"v":33,"speaker":"श्रीभगवान्","text":"अक्षराणामकारोऽस्मि द्वन्द्वः सामासिकस्य च । अहमेवाक्षयः कालो धाताऽहं विश्वतोमुखः ॥ ३३ ॥","translit":"akṣarāṇām akāro 'smi dvandvaḥ sāmāsikasya ca । aham evākṣayaḥ kālo dhātāhaṁ viśvatomukhaḥ ॥ 33 ॥","translation":"Of letters I am the letter A; of compounds I am the dvandva. I alone am imperishable Time; I am the Ordainer, facing all ways.","context":"A-kāra, the first sound, from which all letters open, among the akṣaras; the dvandva among compounds — the copulative that honours both its members.","words":[["अक्षराणामकारोऽस्मि","akṣarāṇām akāro 'smi","akṣarāṇām akāraḥ asmi — of letters, the letter A, I am"],["द्वन्द्वः","dvandvaḥ","the dvandva (the copulative compound)"],["सामासिकस्य","sāmāsikasya","of the class of compounds"],["च","ca","and"],["अहमेवाक्षयः","aham evākṣayaḥ","aham eva akṣayaḥ — I, alone, the imperishable"],["कालो","kālaḥ","Time"],["धाताऽहं","dhātāham","dhātā aham — the Ordainer, I"],["विश्वतोमुखः","viśvatomukhaḥ","facing all ways, the all-faced"]]},{"ch":11,"v":1,"speaker":"अर्जुनः","text":"मदनुग्रहाय परमं गुह्यमध्यात्मसंज्ञितम् । यत्त्वयोक्तं वचस्तेन मोहोऽयं विगतो मम ॥ १ ॥","translit":"mad anugrahāya paramaṁ guhyam adhyātmasaṁjñitam । yat tvayoktaṁ vacas tena moho 'yaṁ vigato mama ॥ 1 ॥","translation":"The supreme secret called the teaching of the Self, which You spoke for my grace — by that word this delusion of mine is gone.","context":"Arjuna opens the chapter of the cosmic vision by closing the last one: the adhyātma teaching of Chapters 7–10 was spoken mad-anugrahāya — for my grace, to do me good — and it has done its work.","words":[["मदनुग्रहाय","mad-anugrahāya","for my grace, to favour me"],["परमं","paramam","the supreme"],["गुह्यमध्यात्मसंज्ञितम्","guhyam adhyātma-saṁjñitam","the secret, named (the teaching of) the Self"],["यत्त्वयोक्तं","yat tvayā uktam","which, by You, was spoken"],["वचस्तेन","vacas tena","the word, by that"],["मोहोऽयं","moho 'yam","delusion, this"],["विगतो","vigataḥ","is gone, has departed"],["मम","mama","of mine"]]},{"ch":11,"v":12,"speaker":"सञ्जयः","text":"दिवि सूर्यसहस्रस्य भवेद्युगपदुत्थिता । यदि भाः सदृशी सा स्याद्भासस्तस्य महात्मनः ॥ १२ ॥","translit":"divi sūryasahasrasya bhaved yugapad utthitā । yadi bhāḥ sadṛśī sā syād bhāsas tasya mahātmanaḥ ॥ 12 ॥","translation":"If the radiance of a thousand suns were to rise at once in the sky, it might resemble the splendour of that great Self.","context":"Sañjaya reaches for a measure and finds only a comparison that fails upward: sahasra sūryas risen yugapat, all at once — if that light could be, it might be sadṛśī, like this.","words":[["दिवि","divi","in the sky"],["सूर्यसहस्रस्य","sūryasahasrasya","of a thousand suns"],["भवेद्युगपदुत्थिता","bhaved yugapad utthitā","were to be, at once, risen"],["यदि","yadi","if"],["भाः","bhāḥ","radiance, light"],["सदृशी","sadṛśī","resembling, like"],["सा","sā","that"],["स्याद्भासस्तस्य","syād bhāsas tasya","might be, of the splendour, of that"],["महात्मनः","mahātmanaḥ","of the great Self"]]},{"ch":11,"v":23,"speaker":"अर्जुनः","text":"रूपं महत्ते बहुवक्त्रनेत्रं महाबाहो बहुबाहूरुपादम् । बहूदरं बहुदंष्ट्राकरालं दृष्ट्वा लोकाः प्रव्यथितास्तथाऽहम् ॥ २३ ॥","translit":"rūpaṁ mahat te bahuvaktranetraṁ mahābāho bahubāhūrupādam । bahūdaraṁ bahudaṁṣṭrākarālaṁ dṛṣṭvā lokāḥ pravyathitās tathāham ॥ 23 ॥","translation":"Seeing Your great form — with many faces and eyes, O mighty-armed one, with many arms, thighs and feet, with many bellies, terrible with its many fangs — the worlds are shaken, and so am I.","context":"Arjuna now counts himself among the shaken: tathā aham — and so am I.","words":[["रूपं","rūpam","the form"],["महत्ते","mahat te","great, Your"],["बहुवक्त्रनेत्रं","bahuvaktranetram","with many faces and eyes"],["महाबाहो","mahābāho","O mighty-armed one"],["बहुबाहूरुपादम्","bahubāhūrupādam","with many arms, thighs and feet"],["बहूदरं","bahūdaram","with many bellies"],["बहुदंष्ट्राकरालं","bahudaṁṣṭrākarālam","terrible with many fangs"],["दृष्ट्वा","dṛṣṭvā","having seen"],["लोकाः","lokāḥ","the worlds (their peoples)"]]},{"ch":11,"v":34,"speaker":"श्रीभगवान्","text":"द्रोणं च भीष्मं च जयद्रथं च कर्णं तथाऽन्यानपि योधवीरान् । मया हतांस्त्वं जहि मा व्यथिष्ठा युध्यस्व जेतासि रणे सपत्नान् ॥ ३४ ॥","translit":"droṇaṁ ca bhīṣmaṁ ca jayadrathaṁ ca karṇaṁ tathānyān api yodhavīrān । mayā hatāṁs tvaṁ jahi mā vyathiṣṭhā yudhyasva jetāsi raṇe sapatnān ॥ 34 ॥","translation":"Droṇa and Bhīṣma and Jayadratha and Karṇa, and the other warrior-heroes too — strike down those already slain by Me. Do not be distressed; fight — you shall conquer your rivals in battle.","context":"The general sentence of verse 32 is named name by name: Droṇa the teacher, Bhīṣma the grandfather, Jayadratha, Karṇa — the very men Arjuna's heart failed over in Chapter 1.","words":[["द्रोणं","droṇam","Droṇa"],["च","ca","and"],["भीष्मं","bhīṣmam","Bhīṣma"],["च","ca","and"],["जयद्रथं","jayadratham","Jayadratha"],["च","ca","and"],["कर्णं","karṇam","Karṇa"],["तथाऽन्यानपि","tathānyān api","tathā anyān api — and, the others, also"],["योधवीरान्","yodhavīrān","the warrior-heroes"]]},{"ch":11,"v":45,"speaker":"अर्जुनः","text":"अदृष्टपूर्वं हृषितोऽस्मि दृष्ट्वा भयेन च प्रव्यथितं मनो मे । तदेव मे दर्शय देव रूपं प्रसीद देवेश जगन्निवास ॥ ४५ ॥","translit":"adṛṣṭapūrvaṁ hṛṣito 'smi dṛṣṭvā bhayena ca pravyathitaṁ mano me । tad eva me darśaya deva rūpaṁ prasīda deveśa jagannivāsa ॥ 45 ॥","translation":"I am thrilled at seeing what was never seen before — and yet my mind is shaken with fear. Show me that same form of Yours, O God. Be gracious, O Lord of gods, O dwelling-place of the world.","context":"The two truths stand side by side in one breath: hṛṣitaḥ asmi — I am thrilled, my hair bristles with joy — at the adṛṣṭa-pūrva, the never-before-seen; and bhayena pravyathitam manaḥ — the mind is shaken through with fear.","words":[["अदृष्टपूर्वं","adṛṣṭapūrvam","never seen before"],["हृषितोऽस्मि","hṛṣito 'smi","thrilled, I am"],["दृष्ट्वा","dṛṣṭvā","having seen"],["भयेन","bhayena","by fear, with fear"],["च","ca","and"],["प्रव्यथितं","pravyathitam","greatly shaken"],["मनो","manaḥ","the mind"],["मे","me","my"],["तदेव","tad eva","that, very, that same"]]},{"ch":12,"v":1,"speaker":"अर्जुन उवाच","text":"अर्जुन उवाच । एवम् सततयुक्ता ये भक्तास्त्वां पर्युपासते । ये चाप्यक्षरमव्यक्तं तेषां के योगवित्तमाः ॥ १ ॥","translit":"arjuna uvāca — evaṁ satatayuktā ye bhaktās tvāṁ paryupāsate । ye cāpy akṣaram avyaktaṁ teṣāṁ ke yogavittamāḥ ॥ 1 ॥","translation":"Arjuna said: Those devotees who, ever steadfast in this way, worship You — and those who worship the Imperishable, the Unmanifest — which of them are the best knowers of yoga?","context":"Chapter 12, Bhakti Yoga, opens with Arjuna's question, hard on the cosmic vision of Chapter 11: is the better yogin the one who worships the Lord in form, or the one who contemplates the formless Absolute?","words":[["अर्जुन","arjunaḥ","Arjuna"],["उवाच","uvāca","said"],["एवम्","evam","thus, in the way described"],["सततयुक्ता","satatayuktāḥ","ever steadfast, constantly engaged"],["ये","ye","those who"],["भक्तास्त्वां","bhaktās tvām","devotees (who worship) you"],["पर्युपासते","paryupāsate","worship, adore"],["ये","ye","those who (the others)"],["चाप्यक्षरम्","cāpy akṣaram","and also the Imperishable"]]},{"ch":12,"v":5,"speaker":"श्रीभगवान्","text":"क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम् । अव्यक्ता हि गतिर्दुःखं देहवद्भिरवाप्यते ॥ ५ ॥","translit":"kleśo 'dhikataras teṣām avyaktāsaktacetasām । avyaktā hi gatir duḥkhaṁ dehavadbhir avāpyate ॥ 5 ॥","translation":"Greater is the toil of those whose minds are set on the Unmanifest — for the goal centred on the Unmanifest is hard for the embodied to attain.","context":"Why the formless road is harder: as long as a person identifies with a body, holding the mind on what has no form at all is a strain the embodied feel at every step.","words":[["क्लेशः","kleśaḥ","the hardship, the toil"],["अधिकतरः","adhikataraḥ","greater"],["तेषाम्","teṣām","of those"],["अव्यक्तासक्तचेतसाम्","avyaktāsaktacetasām","whose minds are set on the Unmanifest"],["अव्यक्ता","avyaktā","(centred on) the Unmanifest"],["हि","hi","for, indeed"],["गतिः","gatiḥ","the goal, the state"],["दुःखं","duḥkham","with difficulty"],["देहवद्भिः","dehavadbhiḥ","by the embodied"]]},{"ch":12,"v":9,"speaker":"श्रीभगवान्","text":"अथ चित्तं समाधातुं न शक्नोषि मयि स्थिरम् । अभ्यासयोगेन ततो मामिच्छाप्तुं धनञ्जय ॥ ९ ॥","translit":"atha cittaṁ samādhātuṁ na śaknoṣi mayi sthiram । abhyāsayogena tato mām icchāptuṁ dhanañjaya ॥ 9 ॥","translation":"If you cannot fix your mind steadily on Me, then seek to reach Me by the yoga of repeated practice, O Dhanañjaya.","context":"The ladder begins to descend.","words":[["अथ","atha","if, now if"],["चित्तं","cittam","the mind"],["समाधातुं","samādhātum","to fix, to settle"],["न","na","not"],["शक्नोषि","śaknoṣi","you are able"],["मयि","mayi","on Me"],["स्थिरम्","sthiram","steadily, firmly"],["अभ्यासयोगेन","abhyāsayogena","by the yoga of practice"],["ततो","tataḥ","then"]]},{"ch":12,"v":13,"speaker":"श्रीभगवान्","text":"अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च । निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥ १३ ॥","translit":"adveṣṭā sarvabhūtānāṁ maitraḥ karuṇa eva ca । nirmamo nirahaṅkāraḥ samaduḥkhasukhaḥ kṣamī ॥ 13 ॥","translation":"He who bears no hatred toward any being, who is friendly and compassionate, free from 'mine' and from egoism, the same in pain and pleasure, forgiving —","context":"Kṛṣṇa now paints the devotee who is dear to him.","words":[["अद्वेष्टा","adveṣṭā","free from hatred (toward)"],["सर्वभूतानां","sarvabhūtānām","all beings"],["मैत्रः","maitraḥ","friendly"],["करुण","karuṇaḥ","compassionate"],["एव","eva","indeed"],["च","ca","and"],["निर्ममो","nirmamaḥ","free from 'mine'"],["निरहङ्कारः","nirahaṅkāraḥ","free from egoism"],["समदुःखसुखः","samaduḥkhasukhaḥ","the same in pain and pleasure"]]},{"ch":12,"v":17,"speaker":"श्रीभगवान्","text":"यो न हृष्यति न द्वेष्टि न शोचति न काङ्क्षति । शुभाशुभपरित्यागी भक्तिमान्यः स मे प्रियः ॥ १७ ॥","translit":"yo na hṛṣyati na dveṣṭi na śocati na kāṅkṣati । śubhāśubhaparityāgī bhaktimān yaḥ sa me priyaḥ ॥ 17 ॥","translation":"He who neither rejoices nor hates, neither grieves nor longs, who has renounced both good and evil results and is full of devotion — he is dear to Me.","context":"Four negations clear the ground — no elation, no hatred, no grief, no craving — and what remains is a devotee who has let go of auspicious and inauspicious results alike.","words":[["यो","yaḥ","who"],["न","na","does not"],["हृष्यति","hṛṣyati","rejoice"],["न","na","nor"],["द्वेष्टि","dveṣṭi","hate"],["न","na","nor"],["शोचति","śocati","grieve"],["न","na","nor"],["काङ्क्षति","kāṅkṣati","desire, long for"]]},{"ch":13,"v":1,"speaker":"श्रीभगवान्","text":"इदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते । एतद्यो वेत्ति तं प्राहुः क्षेत्रज्ञ इति तद्विदः ॥ १ ॥","translit":"idaṁ śarīraṁ kaunteya kṣetram ity abhidhīyate । etad yo vetti taṁ prāhuḥ kṣetrajña iti tadvidaḥ ॥ 1 ॥","translation":"This body, O son of Kuntī, is called the field. The one who knows it — him the knowers of that call the knower of the field.","context":"The Jñāna chapters open with a definition that organises everything after it: the body is the kṣetra, the field, and the one who knows the body — knows it as an object, from within and yet apart — is the kṣetrajña, the field-knower.","words":[["इदं","idam","this"],["शरीरं","śarīram","body"],["कौन्तेय","kaunteya","O son of Kuntī, O Arjuna"],["क्षेत्रमित्यभिधीयते","kṣetram ity abhidhīyate","kṣetram iti abhidhīyate — 'the field', thus, is called"],["एतद्यो","etad yaḥ","etat yaḥ — this, who"],["वेत्ति","vetti","knows"],["तं","tam","him"],["प्राहुः","prāhuḥ","they call, they say"],["क्षेत्रज्ञ","kṣetrajñaḥ","the knower of the field"]]},{"ch":13,"v":7,"speaker":"श्रीभगवान्","text":"अमानित्वमदम्भित्वमहिंसा क्षान्तिरार्जवम् । आचार्योपासनं शौचं स्थैर्यमात्मविनिग्रहः ॥ ७ ॥","translit":"amānitvam adambhitvam ahiṁsā kṣāntir ārjavam । ācāryopāsanaṁ śaucaṁ sthairyam ātmavinigrahaḥ ॥ 7 ॥","translation":"Absence of pride, absence of hypocrisy, non-violence, patience, uprightness; service of the teacher, purity, steadiness, self-restraint —","context":"The teaching turns from the field to knowledge itself, named by its marks — a list that runs across five verses in a single sentence of the source's analysis.","words":[["अमानित्वमदम्भित्वमहिंसा","amānitvam adambhitvam ahiṁsā","absence of pride, absence of hypocrisy, non-violence"],["क्षान्तिरार्जवम्","kṣāntir ārjavam","patience, uprightness"],["आचार्योपासनं","ācāryopāsanam","service of the teacher"],["शौचं","śaucam","purity, cleanliness"],["स्थैर्यमात्मविनिग्रहः","sthairyam ātmavinigrahaḥ","steadiness, self-restraint"]]},{"ch":13,"v":13,"speaker":"श्रीभगवान्","text":"सर्वतःपाणिपादं तत्सर्वतोक्षिशिरोमुखम् । सर्वतःश्रुतिमल्लोके सर्वमावृत्य तिष्ठति ॥ १३ ॥","translit":"sarvataḥpāṇipādaṁ tat sarvatokṣiśiromukham । sarvataḥśrutimal loke sarvam āvṛtya tiṣṭhati ॥ 13 ॥","translation":"That has hands and feet on every side, eyes, heads and faces on every side, ears on every side in the world; it stands, enveloping all.","context":"The paradox of verse 12 is pictured: the jñeya has pāṇi-pāda everywhere — every hand that grasps and every foot that moves is its — eyes and ears on all sides, because every seeing and hearing happens in it.","words":[["सर्वतःपाणिपादं","sarvataḥpāṇipādam","with hands and feet on every side"],["तत्सर्वतोक्षिशिरोमुखम्","tat sarvatokṣiśiromukham","that, with eyes, heads and faces on every side"],["सर्वतःश्रुतिमल्लोके","sarvataḥśrutimal loke","with ears on every side, in the world"],["सर्वमावृत्य","sarvam āvṛtya","all, having enveloped"],["तिष्ठति","tiṣṭhati","it stands, it abides"]]},{"ch":13,"v":19,"speaker":"श्रीभगवान्","text":"प्रकृतिं पुरुषं चैव विद्ध्यनादी उभावपि । विकारांश्च गुणांश्चैव विद्धि प्रकृतिसम्भवान् ॥ १९ ॥","translit":"prakṛtiṁ puruṣaṁ caiva viddhy anādī ubhāv api । vikārāṁś ca guṇāṁś caiva viddhi prakṛtisambhavān ॥ 19 ॥","translation":"Know that prakṛti and puruṣa are both beginningless. And know that the modifications and the guṇas are born of prakṛti.","context":"The second half of the chapter opens with the great pair restated: prakṛti, nature, and puruṣa, the spirit — ubhau anādī, both without beginning, neither created by the other.","words":[["प्रकृतिं","prakṛtim","nature, prakṛti"],["पुरुषं","puruṣam","the spirit, puruṣa"],["चैव","caiva","ca eva — and, indeed"],["विद्ध्यनादी","viddhy anādī","viddhi anādī — know, (both) beginningless"],["उभावपि","ubhāv api","both, also"],["विकारांश्च","vikārāṁś ca","the modifications, and"],["गुणांश्चैव","guṇāṁś caiva","the guṇas, and indeed"],["विद्धि","viddhi","know"],["प्रकृतिसम्भवान्","prakṛtisambhavān","born of prakṛti"]]},{"ch":13,"v":25,"speaker":"श्रीभगवान्","text":"अन्ये त्वेवमजानन्तः श्रुत्वाऽन्येभ्य उपासते । तेऽपि चातितरन्त्येव मृत्युं श्रुतिपरायणाः ॥ २५ ॥","translit":"anye tv evam ajānantaḥ śrutvā 'nyebhya upāsate । te 'pi cātitaranty eva mṛtyuṁ śrutiparāyaṇāḥ ॥ 25 ॥","translation":"But others, not knowing it thus, worship having heard it from others. Even they cross beyond death, devoted to what they have heard.","context":"A fourth door is opened for those who cannot walk the first three: ajānantaḥ — not knowing it directly — they hear it from others and upāsate, worship, sit near it.","words":[["अन्ये","anye","others"],["त्वेवमजानन्तः","tv evam ajānantaḥ","tu evam ajānantaḥ — but, thus, not knowing"],["श्रुत्वाऽन्येभ्य","śrutvā 'nyebhyaḥ","śrutvā anyebhyaḥ — having heard, from others"],["उपासते","upāsate","they worship, they attend upon"],["तेऽपि","te 'pi","they, even, too"],["चातितरन्त्येव","cātitaranty eva","ca atitaranti eva — and, cross beyond, indeed"],["मृत्युं","mṛtyum","death"],["श्रुतिपरायणाः","śrutiparāyaṇāḥ","devoted to what is heard, taking hearing as their resort"]]},{"ch":14,"v":1,"speaker":"श्रीभगवान्","text":"परं भूयः प्रवक्ष्यामि ज्ञानानां ज्ञानमुत्तमम् । यज्ज्ञात्वा मुनयः सर्वे परां सिद्धिमितो गताः ॥ १ ॥","translit":"paraṁ bhūyaḥ pravakṣyāmi jñānānāṁ jñānam uttamam । yaj jñātvā munayaḥ sarve parāṁ siddhim ito gatāḥ ॥ 1 ॥","translation":"I shall speak again the supreme knowledge, the highest of all knowledges, knowing which all the sages have gone from here to the supreme perfection.","context":"The chapter opens with a promise and a superlative: paraṁ jñānam, the knowledge beyond all others, spoken bhūyaḥ — again — for it was touched in chapters 9 and 13.","words":[["परं","param","supreme, highest"],["भूयः","bhūyaḥ","again"],["प्रवक्ष्यामि","pravakṣyāmi","I shall declare"],["ज्ञानानां","jñānānām","of knowledges, among knowledges"],["ज्ञानमुत्तमम्","jñānam uttamam","knowledge, the highest"],["यज्ज्ञात्वा","yaj jñātvā","yat jñātvā — which, having known"],["मुनयः","munayaḥ","the sages"],["सर्वे","sarve","all"],["परां","parām","the supreme"]]},{"ch":14,"v":6,"speaker":"श्रीभगवान्","text":"तत्र सत्त्वं निर्मलत्वात्प्रकाशकमनामयम् । सुखसङ्गेन बध्नाति ज्ञानसङ्गेन चानघ ॥ ६ ॥","translit":"tatra sattvaṁ nirmalatvāt prakāśakam anāmayam । sukhasaṅgena badhnāti jñānasaṅgena cānagha ॥ 6 ॥","translation":"Of these, sattva — being stainless, luminous and free of affliction — binds by attachment to happiness and by attachment to knowledge, O sinless one.","context":"Sattva is examined first, and even the best strand binds.","words":[["तत्र","tatra","of these, among them"],["सत्त्वं","sattvam","sattva"],["निर्मलत्वात्प्रकाशकमनामयम्","nirmalatvāt prakāśakam anāmayam","from being stainless, luminous, free of affliction"],["सुखसङ्गेन","sukhasaṅgena","by attachment to happiness"],["बध्नाति","badhnāti","binds"],["ज्ञानसङ्गेन","jñānasaṅgena","by attachment to knowledge"],["चानघ","cānagha","ca anagha — and, O sinless one"]]},{"ch":14,"v":11,"speaker":"श्रीभगवान्","text":"सर्वद्वारेषु देहेऽस्मिन्प्रकाश उपजायते । ज्ञानं यदा तदा विद्याद्विवृद्धं सत्त्वमित्युत ॥ ११ ॥","translit":"sarvadvāreṣu dehe 'smin prakāśa upajāyate । jñānaṁ yadā tadā vidyād vivṛddhaṁ sattvam ity uta ॥ 11 ॥","translation":"When light — knowledge — arises in this body at all its doors, then one should know that sattva has increased.","context":"Verse 10's contest is given its diagnostics: how to tell which guṇa has prevailed.","words":[["सर्वद्वारेषु","sarvadvāreṣu","at all the doors (the senses)"],["देहेऽस्मिन्प्रकाश","dehe 'smin prakāśaḥ","in the body, in this, light"],["उपजायते","upajāyate","arises, is born"],["ज्ञानं","jñānam","knowledge"],["यदा","yadā","when"],["तदा","tadā","then"],["विद्याद्विवृद्धं","vidyād vivṛddham","one should know, increased, grown"],["सत्त्वमित्युत","sattvam ity uta","sattva, thus, indeed"]]},{"ch":14,"v":16,"speaker":"श्रीभगवान्","text":"कर्मणः सुकृतस्याहुः सात्त्विकं निर्मलं फलम् । रजसस्तु फलं दुःखमज्ञानं तमसः फलम् ॥ १६ ॥","translit":"karmaṇaḥ sukṛtasyāhuḥ sāttvikaṁ nirmalaṁ phalam । rajasas tu phalaṁ duḥkham ajñānaṁ tamasaḥ phalam ॥ 16 ॥","translation":"They say the fruit of good action is sāttvic and stainless; the fruit of rajas is pain, and the fruit of tamas is ignorance.","context":"Death-destinies are matched by life-fruits: every action bears in the guṇa of its doing.","words":[["कर्मणः","karmaṇaḥ","of action"],["सुकृतस्याहुः","sukṛtasyāhuḥ","of the well-done, they say"],["सात्त्विकं","sāttvikam","sāttvic"],["निर्मलं","nirmalam","stainless"],["फलम्","phalam","(is) the fruit"],["रजसस्तु","rajasas tu","of rajas, but"],["फलं","phalam","the fruit (is)"],["दुःखमज्ञानं","duḥkham ajñānam","pain, ignorance"],["तमसः","tamasaḥ","of tamas"]]},{"ch":14,"v":21,"speaker":"अर्जुनः","text":"कैर्लिंगैस्त्रीन्गुणानेतानतीतो भवति प्रभो । किमाचारः कथं चैतांस्त्रीन्गुणानतिवर्तते ॥ २१ ॥","translit":"kair liṅgais trīn guṇān etān atīto bhavati prabho । kimācāraḥ kathaṁ caitāṁs trīn guṇān ativartate ॥ 21 ॥","translation":"By what marks, O Lord, is one who has crossed beyond these three guṇas known? What is his conduct? And how does he cross beyond these three guṇas?","context":"Arjuna asks the question the description demands — three questions in one verse: liṅga, the marks by which the guṇātīta, the one beyond the guṇas, can be recognised; ācāra, his way of life; and the means — katham, how does anyone cross?","words":[["कैर्लिंगैस्त्रीन्गुणानेतानतीतो","kair liṅgais trīn guṇān etān atītaḥ","by what, marks, the three, guṇas, these, (one who has) crossed beyond"],["भवति","bhavati","is, becomes"],["प्रभो","prabho","O Lord"],["किमाचारः","kimācāraḥ","of what conduct"],["कथं","katham","how"],["चैतांस्त्रीन्गुणानतिवर्तते","caitāṁs trīn guṇān ativartate","ca etān trīn guṇān ativartate — and, these, three, guṇas, he crosses beyond"]]},{"ch":15,"v":1,"speaker":"श्रीभगवान्","text":"ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् । छन्दांसि यस्य पर्णानि यस्तं वेद स वेदवित् ॥ १ ॥","translit":"ūrdhvamūlam adhaḥśākham aśvatthaṁ prāhur avyayam । chandāṁsi yasya parṇāni yas taṁ veda sa vedavit ॥ 1 ॥","translation":"They speak of the imperishable aśvattha tree, its root above, its branches below, whose leaves are the Vedic hymns. Whoever knows it — he is a knower of the Veda.","context":"The final teaching opens with the Gita's most famous image, and it is upside down: ūrdhva-mūla, the root — the Supreme himself — is above, and adhaḥ-śākha, the branches, the whole saṁsāra of becoming, spread downward from him.","words":[["ऊर्ध्वमूलमधःशाखमश्वत्थं","ūrdhvamūlam adhaḥśākham aśvattham","with root above, branches below, the aśvattha (sacred fig) tree"],["प्राहुरव्ययम्","prāhur avyayam","prāhuḥ avyayam — they call, imperishable"],["छन्दांसि","chandāṁsi","the Vedic hymns, the metres"],["यस्य","yasya","whose"],["पर्णानि","parṇāni","leaves"],["यस्तं","yas tam","yaḥ tam — who, it"],["वेद","veda","knows"],["स","saḥ","he"],["वेदवित्","vedavit","a knower of the Veda"]]},{"ch":15,"v":5,"speaker":"श्रीभगवान्","text":"निर्मानमोहा जितसङ्गदोषा अध्यात्मनित्या विनिवृत्तकामाः । द्वन्द्वैर्विमुक्ताः सुखदुःखसंज्ञैर्गच्छन्त्यमूढाः पदमव्ययं तत् ॥ ५ ॥","translit":"nirmānamohā jitasaṅgadoṣā adhyātmanityā vinivṛttakāmāḥ । dvandvair vimuktāḥ sukhaduḥkhasaṁjñair gacchanty amūḍhāḥ padam avyayaṁ tat ॥ 5 ॥","translation":"Free from pride and delusion, having conquered the fault of attachment, ever abiding in the Self, their desires turned away, released from the pairs of opposites called pleasure and pain — the undeluded go to that imperishable Goal.","context":"Who reaches the Goal of verse 4?","words":[["निर्मानमोहा","nirmānamohāḥ","free from pride and delusion"],["जितसङ्गदोषा","jitasaṅgadoṣāḥ","having conquered the fault of attachment"],["अध्यात्मनित्या","adhyātmanityāḥ","ever devoted to the Self"],["विनिवृत्तकामाः","vinivṛttakāmāḥ","whose desires have turned away"],["द्वन्द्वैर्विमुक्ताः","dvandvair vimuktāḥ","released from the pairs of opposites"],["सुखदुःखसंज्ञैर्गच्छन्त्यमूढाः","sukhaduḥkhasaṁjñair gacchanty amūḍhāḥ","named pleasure and pain, go, the undeluded"],["पदमव्ययं","padam avyayam","the Goal, imperishable"],["तत्","tat","that"]]},{"ch":15,"v":9,"speaker":"श्रीभगवान्","text":"श्रोत्रं चक्षुः स्पर्शनं च रसनं घ्राणमेव च । अधिष्ठाय मनश्चायं विषयानुपसेवते ॥ ९ ॥","translit":"śrotraṁ cakṣuḥ sparśanaṁ ca rasanaṁ ghrāṇam eva ca । adhiṣṭhāya manaś cāyaṁ viṣayān upasevate ॥ 9 ॥","translation":"Presiding over the ear, the eye, the sense of touch, the tongue and the nose, and the mind as well, this (soul) enjoys the sense-objects.","context":"Verse 7's list is unrolled: śrotra, cakṣus, sparśana, rasana, ghrāṇa — hearing, sight, touch, taste, smell — and manas, the mind that coordinates them.","words":[["श्रोत्रं","śrotram","the ear, hearing"],["चक्षुः","cakṣuḥ","the eye, sight"],["स्पर्शनं","sparśanam","the sense of touch"],["च","ca","and"],["रसनं","rasanam","the tongue, taste"],["घ्राणमेव","ghrāṇam eva","the nose, smell, indeed"],["च","ca","and"],["अधिष्ठाय","adhiṣṭhāya","having presided over, governing"],["मनश्चायं","manaś cāyam","the mind, and, this (soul)"]]},{"ch":15,"v":13,"speaker":"श्रीभगवान्","text":"गामाविश्य च भूतानि धारयाम्यहमोजसा । पुष्णामि चौषधीः सर्वाः सोमो भूत्वा रसात्मकः ॥ १३ ॥","translit":"gām āviśya ca bhūtāni dhārayāmy aham ojasā । puṣṇāmi cauṣadhīḥ sarvāḥ somo bhūtvā rasātmakaḥ ॥ 13 ॥","translation":"Entering the earth, I sustain all beings with My energy; and becoming the moon, whose nature is sap, I nourish all the plants.","context":"The inventory continues downward into matter: the Lord, āviśya gām, having entered the earth, dhārayāmi — holds up, sustains — all bhūtāni by ojas, his vigour, the unseen support inside the seen.","words":[["गामाविश्य","gām āviśya","the earth, having entered"],["च","ca","and"],["भूतानि","bhūtāni","(all) beings"],["धारयाम्यहमोजसा","dhārayāmy aham ojasā","I sustain, I, with energy"],["पुष्णामि","puṣṇāmi","I nourish"],["चौषधीः","cauṣadhīḥ","ca oṣadhīḥ — and, the plants"],["सर्वाः","sarvāḥ","all"],["सोमो","somaḥ","the moon (soma)"],["भूत्वा","bhūtvā","having become"]]},{"ch":15,"v":17,"speaker":"श्रीभगवान्","text":"उत्तमः पुरुषस्त्वन्यः परमात्मेत्युदाहृतः । यो लोकत्रयमाविश्य बिभर्त्यव्यय ईश्वरः ॥ १७ ॥","translit":"uttamaḥ puruṣas tv anyaḥ paramātmety udāhṛtaḥ । yo lokatrayam āviśya bibharty avyaya īśvaraḥ ॥ 17 ॥","translation":"But the highest Person is another, declared as the Supreme Self, who, pervading the three worlds, sustains them — the imperishable Lord.","context":"Beyond the pair stands the third: uttamaḥ puruṣaḥ tu anyaḥ — the supreme Person is other than both, neither the perishing many nor the changeless seed, and he is declared paramātmā, the Supreme Self.","words":[["उत्तमः","uttamaḥ","the highest"],["पुरुषस्त्वन्यः","puruṣas tv anyaḥ","the Person, but, another"],["परमात्मेत्युदाहृतः","paramātmety udāhṛtaḥ","the Supreme Self, thus, declared"],["यो","yaḥ","who"],["लोकत्रयमाविश्य","lokatrayam āviśya","the three worlds, having pervaded"],["बिभर्त्यव्यय","bibharty avyayaḥ","sustains, the imperishable"],["ईश्वरः","īśvaraḥ","the Lord"]]},{"ch":16,"v":1,"speaker":"श्रीभगवान्","text":"अभयं सत्त्वसंशुद्धिः ज्ञानयोगव्यवस्थितिः । दानं दमश्च यज्ञश्च स्वाध्यायस्तप आर्जवम् ॥ १ ॥","translit":"abhayaṁ sattvasaṁśuddhiḥ jñānayogavyavasthitiḥ । dānaṁ damaś ca yajñaś ca svādhyāyas tapa ārjavam ॥ 1 ॥","translation":"Fearlessness, purity of being, steadfastness in knowledge and yoga; generosity, self-restraint, sacrifice, study of the scriptures, austerity, and uprightness —","context":"Chapter 16 opens the Gita's great sorting of human natures: the daivī sampad, the divine endowment that leads to liberation, and the āsurī, the demonic, that binds.","words":[["अभयं","abhayam","fearlessness"],["सत्त्वसंशुद्धिः","sattvasaṁśuddhiḥ","purity of being, complete cleanness of the inner organ"],["ज्ञानयोगव्यवस्थितिः","jñānayogavyavasthitiḥ","steadfast abiding in knowledge and yoga"],["दानं","dānam","giving, generosity"],["दमश्च","damaś ca","self-restraint, and"],["यज्ञश्च","yajñaś ca","sacrifice, and"],["स्वाध्यायस्तप","svādhyāyas tapaḥ","study of the scriptures, austerity"],["आर्जवम्","ārjavam","uprightness, simplicity"]]},{"ch":16,"v":5,"speaker":"श्रीभगवान्","text":"दैवी सम्पद्विमोक्षाय निबन्धायासुरी मता । मा शुचः सम्पदं दैवीमभिजातोऽसि पाण्डव ॥ ५ ॥","translit":"daivī sampad vimokṣāya nibandhāyāsurī matā । mā śucaḥ sampadaṁ daivīm abhijāto 'si pāṇḍava ॥ 5 ॥","translation":"The divine endowment is held to lead to liberation, the demonic to bondage. Do not grieve, O Pāṇḍava: you are born to the divine endowment.","context":"The two endowments are weighed by their destinations: the daivī tends to vimokṣa, complete release; the āsurī to nibandha, tight binding.","words":[["दैवी","daivī","divine"],["सम्पद्विमोक्षाय","sampad vimokṣāya","the endowment, for liberation"],["निबन्धायासुरी","nibandhāyāsurī","for bondage, the demonic"],["मता","matā","is held, is considered"],["मा","mā","do not"],["शुचः","śucaḥ","grieve"],["सम्पदं","sampadam","the endowment"],["दैवीमभिजातोऽसि","daivīm abhijāto 'si","divine, you are born to"],["पाण्डव","pāṇḍava","O Pāṇḍava"]]},{"ch":16,"v":9,"speaker":"श्रीभगवान्","text":"एतां दृष्टिमवष्टभ्य नष्टात्मानोऽल्पबुद्धयः । प्रभवन्त्युग्रकर्माणः क्षयाय जगतोऽहिताः ॥ ९ ॥","translit":"etāṁ dṛṣṭim avaṣṭabhya naṣṭātmāno 'lpabuddhayaḥ । prabhavanty ugrakarmāṇaḥ kṣayāya jagato 'hitāḥ ॥ 9 ॥","translation":"Holding to this view, these men of lost self and small understanding, of cruel deeds and hostile to the world, arise for its destruction.","context":"The creed of verse 8 becomes conduct: avaṣṭabhya, leaning their whole weight on that dṛṣṭi, that view, they are naṣṭa-ātman — selves lost, ruined at the root — and alpa-buddhi, of stunted understanding, however sharp their cunning.","words":[["एतां","etām","this"],["दृष्टिमवष्टभ्य","dṛṣṭim avaṣṭabhya","view, having taken hold of"],["नष्टात्मानोऽल्पबुद्धयः","naṣṭātmāno 'lpabuddhayaḥ","of lost self, of small understanding"],["प्रभवन्त्युग्रकर्माणः","prabhavanty ugrakarmāṇaḥ","they arise, of cruel deeds"],["क्षयाय","kṣayāya","for the destruction"],["जगतोऽहिताः","jagato 'hitāḥ","of the world, the foes"]]},{"ch":16,"v":13,"speaker":"श्रीभगवान्","text":"इदमद्य मया लब्धमिमं प्राप्स्ये मनोरथम् । इदमस्तीदमपि मे भविष्यति पुनर्धनम् ॥ १३ ॥","translit":"idam adya mayā labdham imaṁ prāpsye manoratham । idam astīdam api me bhaviṣyati punar dhanam ॥ 13 ॥","translation":"'This I have gained today; this desire I shall attain. This is mine, and this wealth too shall be mine again.'","context":"Kṛṣṇa now lets the āsura speak, and verses 13–15 are his interior monologue — the only place in the Gita where this voice is quoted at length.","words":[["इदमद्य","idam adya","this, today"],["मया","mayā","by me"],["लब्धमिमं","labdham imam","gained, this"],["प्राप्स्ये","prāpsye","I shall obtain"],["मनोरथम्","manoratham","the heart's desire"],["इदमस्तीदमपि","idam astīdam api","this is, and this too"],["मे","me","mine, to me"],["भविष्यति","bhaviṣyati","shall be"],["पुनर्धनम्","punar dhanam","again, wealth"]]},{"ch":16,"v":17,"speaker":"श्रीभगवान्","text":"आत्मसम्भाविताः स्तब्धा धनमानमदान्विताः । यजन्ते नामयज्ञैस्ते दम्भेनाविधिपूर्वकम् ॥ १७ ॥","translit":"ātmasambhāvitāḥ stabdhā dhanamānamadānvitāḥ । yajante nāmayajñais te dambhenāvidhipūrvakam ॥ 17 ॥","translation":"Self-satisfied, obstinate, filled with the intoxication of wealth and pride, they perform sacrifices that are sacrifices in name only, with hypocrisy and against the ordinance.","context":"Even their worship is anatomised: ātma-sambhāvita, esteemed — by themselves; stabdha, stiff with stubborn arrogance; drunk (mada) on dhana and māna, wealth and honour.","words":[["आत्मसम्भाविताः","ātmasambhāvitāḥ","self-satisfied, self-esteemed"],["स्तब्धा","stabdhāḥ","obstinate, stiff"],["धनमानमदान्विताः","dhanamānamadānvitāḥ","filled with the intoxication of wealth and pride"],["यजन्ते","yajante","they sacrifice"],["नामयज्ञैस्ते","nāmayajñais te","with name-only sacrifices, they"],["दम्भेनाविधिपूर्वकम्","dambhenāvidhipūrvakam","with hypocrisy, contrary to rule"]]},{"ch":17,"v":1,"speaker":"अर्जुनः","text":"ये शास्त्रविधिमुत्सृज्य यजन्ते श्रद्धयाऽन्विताः । तेषां निष्ठा तु का कृष्ण सत्त्वमाहो रजस्तमः ॥ १ ॥","translit":"ye śāstravidhim utsṛjya yajante śraddhayānvitāḥ । teṣāṁ niṣṭhā tu kā kṛṣṇa sattvam āho rajas tamaḥ ॥ 1 ॥","translation":"Those who, setting aside the ordinance of scripture, worship endowed with faith — what is their standing, O Kṛṣṇa? Is it sattva, or rajas, or tamas?","context":"Chapter 17 opens with Arjuna's last great question, and it grows straight out of chapter 16's close: if scripture is the authority, what of the sincere people who worship without it — who set the śāstra-vidhi aside, not in rebellion but in ignorance, yet worship śraddhayā anvitāḥ, full of faith?","words":[["ये","ye","those who"],["शास्त्रविधिमुत्सृज्य","śāstravidhim utsṛjya","the scriptural ordinance, having set aside"],["यजन्ते","yajante","worship"],["श्रद्धयाऽन्विताः","śraddhayānvitāḥ","endowed with faith"],["तेषां","teṣām","of them"],["निष्ठा","niṣṭhā","the standing, the footing"],["तु","tu","then, but"],["का","kā","what"],["कृष्ण","kṛṣṇa","O Kṛṣṇa"]]},{"ch":17,"v":6,"speaker":"श्रीभगवान्","text":"कर्षयन्तः शरीरस्थं भूतग्राममचेतसः । मां चैवान्तःशरीरस्थं तान्विद्ध्यासुरनिश्चयान् ॥ ६ ॥","translit":"karṣayantaḥ śarīrasthaṁ bhūtagrāmam acetasaḥ । māṁ caivāntaḥśarīrasthaṁ tān viddhy āsuraniścayān ॥ 6 ॥","translation":"Emaciating the aggregate of elements lodged in the body, and Me too who dwell within the body — know those senseless men to be of demonic resolve.","context":"The self-tormenters' austerity is unmasked as violence in two directions at once: karṣayantaḥ, they waste and emaciate, the bhūta-grāma, the whole company of elements that make the body — and, Kṛṣṇa adds, māṁ caiva, Me as well, the indweller seated antaḥ-śarīra-stha, within that same body.","words":[["कर्षयन्तः","karṣayantaḥ","emaciating, tormenting"],["शरीरस्थं","śarīrastham","lodged in the body"],["भूतग्राममचेतसः","bhūtagrāmam acetasaḥ","the aggregate of elements; the senseless ones"],["मां","mām","Me"],["चैवान्तःशरीरस्थं","caivāntaḥśarīrastham","and indeed, dwelling within the body"],["तान्विद्ध्यासुरनिश्चयान्","tān viddhy āsuraniścayān","them, know, of demonic resolve"]]},{"ch":17,"v":11,"speaker":"श्रीभगवान्","text":"अफलाकाङ्क्षिभिर्यज्ञो विधिदृष्टो य इज्यते । यष्टव्यमेवेति मनः समाधाय स सात्त्विकः ॥ ११ ॥","translit":"aphalākāṅkṣibhir yajño vidhidṛṣṭo ya ijyate । yaṣṭavyam eveti manaḥ samādhāya sa sāttvikaḥ ॥ 11 ॥","translation":"The sacrifice offered by men who desire no fruit, as laid down by the rule, with the mind settled on 'it is simply to be offered' — that is sāttvic.","context":"Sacrifice gets the same threefold reading as food.","words":[["अफलाकाङ्क्षिभिर्यज्ञो","aphalākāṅkṣibhir yajñaḥ","by those desiring no fruit, the sacrifice"],["विधिदृष्टो","vidhidṛṣṭaḥ","as ordained by the rule"],["य","yaḥ","which"],["इज्यते","ijyate","is offered"],["यष्टव्यमेवेति","yaṣṭavyam eveti","'it is to be offered' — thus"],["मनः","manaḥ","the mind"],["समाधाय","samādhāya","having settled, composed"],["स","saḥ","that (sacrifice)"],["सात्त्विकः","sāttvikaḥ","sāttvic"]]},{"ch":17,"v":16,"speaker":"श्रीभगवान्","text":"मनःप्रसादः सौम्यत्वं मौनमात्मविनिग्रहः । भावसंशुद्धिरित्येतत्तपो मानसमुच्यते ॥ १६ ॥","translit":"manaḥprasādaḥ saumyatvaṁ maunam ātmavinigrahaḥ । bhāvasaṁśuddhir ity etat tapo mānasam ucyate ॥ 16 ॥","translation":"Serenity of mind, gentleness, silence, self-restraint and purity of intention — this is called austerity of the mind.","context":"The third tapas is the inward one, and its list is a small psychology of peace: manaḥ-prasāda, the mind's serenity, its settled clarity; saumyatva, gentleness toward all; mauna, silence — not only of the tongue but of the chattering self; ātma-vinigraha, the mind held in, restrained by itself; and bhāva-saṁśuddhi, complete purity of intention, no hidden agenda in one's dealings.","words":[["मनःप्रसादः","manaḥprasādaḥ","serenity of mind"],["सौम्यत्वं","saumyatyam","gentleness"],["मौनमात्मविनिग्रहः","maunam ātmavinigrahaḥ","silence, self-restraint"],["भावसंशुद्धिरित्येतत्तपो","bhāvasaṁśuddhir ity etat tapaḥ","purity of intention — thus, this austerity"],["मानसमुच्यते","mānasam ucyate","mental, is called"]]},{"ch":17,"v":21,"speaker":"श्रीभगवान्","text":"यत्तु प्रत्युपकारार्थं फलमुद्दिश्य वा पुनः । दीयते च परिक्लिष्टं तद्दानं राजसं स्मृतम् ॥ २१ ॥","translit":"yat tu pratyupakārārthaṁ phalam uddiśya vā punaḥ । dīyate ca parikliṣṭaṁ tad dānaṁ rājasaṁ smṛtam ॥ 21 ॥","translation":"But the gift given for the sake of a return, or with the fruit in view, or given grudgingly — that gift is remembered as rājasic.","context":"The rājasic gift is a transaction wearing generosity's clothes, and the verse gives its three tells: pratyupakāra-artha, given in order to be given back — an investment; phalam uddiśya, the fruit kept in view as the sāttvic sacrifice kept it in 17.12; and parikliṣṭa, given with reluctance, grudgingly, the hand open and the heart shut.","words":[["यत्तु","yat tu","which, but"],["प्रत्युपकारार्थं","pratyupakārārtham","for the sake of a return favour"],["फलमुद्दिश्य","phalam uddiśya","the fruit, having aimed at"],["वा","vā","or"],["पुनः","punaḥ","again"],["दीयते","dīyate","is given"],["च","ca","and"],["परिक्लिष्टं","parikliṣṭam","grudgingly, with reluctance"],["तद्दानं","tad dānam","that gift"]]},{"ch":18,"v":1,"speaker":"अर्जुनः","text":"संन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम् । त्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥ १ ॥","translit":"saṁnyāsasya mahābāho tattvam icchāmi veditum । tyāgasya ca hṛṣīkeśa pṛthak keśiniṣūdana ॥ 1 ॥","translation":"O mighty-armed one, I wish to know the truth of renunciation (saṁnyāsa), and of abandonment (tyāga) too, O Hṛṣīkeśa — each separately, O slayer of Keśin.","context":"The last chapter opens with Arjuna's most exact question yet, and it picks up the very words chapter 16 closed with — there Kṛṣṇa set śāstra, scripture, as the authority for what is to be done, and Arjuna was left holding two near-synonyms he can no longer treat as one: saṁnyāsa, the formal laying-down of action, and tyāga, the abandoning that 2.48 and the chapters since have praised.","words":[["संन्यासस्य","saṁnyāsasya","of renunciation"],["महाबाहो","mahābāho","O mighty-armed"],["तत्त्वमिच्छामि","tattvam icchāmi","the truth, I wish"],["वेदितुम्","veditum","to know"],["त्यागस्य","tyāgasya","of abandonment"],["च","ca","and"],["हृषीकेश","hṛṣīkeśa","O Hṛṣīkeśa"],["पृथक्केशिनिषूदन","pṛthak keśiniṣūdana","separately, O slayer of Keśin"]]},{"ch":18,"v":16,"speaker":"श्रीभगवान्","text":"तत्रैवं सति कर्तारमात्मानं केवलं तु यः । पश्यत्यकृतबुद्धित्वान्न स पश्यति दुर्मतिः ॥ १६ ॥","translit":"tatraivaṁ sati kartāram ātmānaṁ kevalaṁ tu yaḥ । paśyaty akṛtabuddhitvān na sa paśyati durmatiḥ ॥ 16 ॥","translation":"This being so, whoever sees the Self as the sole doer, through his unrefined understanding — that man of perverse mind does not see at all.","context":"Against the fivefold fact stands the one great error, and the verse is built as a trap of the word 'see'.","words":[["तत्रैवं","tatraivam","tatra evam — this being"],["सति","sati","so, the case"],["कर्तारमात्मानं","kartāram ātmānam","as the doer, the Self"],["केवलं","kevalam","sole, alone"],["तु","tu","but"],["यः","yaḥ","who"],["पश्यत्यकृतबुद्धित्वान्न","paśyaty akṛtabuddhitvān na","sees, through unrefined understanding, not"],["स","saḥ","he"],["पश्यति","paśyati","sees"]]},{"ch":18,"v":31,"speaker":"श्रीभगवान्","text":"यया धर्ममधर्मं च कार्यं चाकार्यमेव च । अयथावत्प्रजानाति बुद्धिः सा पार्थ राजसी ॥ ३१ ॥","translit":"yayā dharmam adharmaṁ ca kāryaṁ cākāryam eva ca । ayathāvat prajānāti buddhiḥ sā pārtha rājasī ॥ 31 ॥","translation":"That understanding by which one knows dharma and adharma, and what is to be done and what is not to be done, in a distorted way — that, O Pārtha, is rājasic.","context":"Rājasic buddhi is not ignorant — that is what makes it dangerous.","words":[["यया","yayā","by which"],["धर्ममधर्मं","dharmam adharmam","dharma and adharma"],["च","ca","and"],["कार्यं","kāryam","what is to be done"],["चाकार्यमेव","cākāryam eva","ca akāryam eva — and what is not to be done"],["च","ca","and"],["अयथावत्प्रजानाति","ayathāvat prajānāti","in a distorted way, knows"],["बुद्धिः","buddhiḥ","understanding"],["सा","sā","that"]]},{"ch":18,"v":46,"speaker":"श्रीभगवान्","text":"यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम् । स्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः ॥ ४६ ॥","translit":"yataḥ pravṛttir bhūtānāṁ yena sarvam idaṁ tatam । svakarmaṇā tam abhyarcya siddhiṁ vindati mānavaḥ ॥ 46 ॥","translation":"He from whom the activity of beings proceeds, by whom all this is pervaded — worshipping Him with his own action, a man finds perfection.","context":"The manner is stated, and it transforms every workbench into an altar: the One yataḥ, from whom, all beings' activity flows, and yena, by whom, all this is pervaded — tam, Him, a man worships abhyarcya not with flowers added to his work but svakarmaṇā, by his own action itself.","words":[["यतः","yataḥ","from whom"],["प्रवृत्तिर्भूतानां","pravṛttir bhūtānām","the activity, of beings"],["येन","yena","by whom"],["सर्वमिदं","sarvam idam","all, this"],["ततम्","tatam","is pervaded"],["स्वकर्मणा","svakarmaṇā","by his own action"],["तमभ्यर्च्य","tam abhyarcya","Him, having worshipped"],["सिद्धिं","siddhim","perfection"],["विन्दति","vindati","finds"]]},{"ch":18,"v":61,"speaker":"श्रीभगवान्","text":"ईश्वरः सर्वभूतानां हृद्देशेऽर्जुन तिष्ठति । भ्रामयन्सर्वभूतानि यन्त्रारूढानि मायया ॥ ६१ ॥","translit":"īśvaraḥ sarvabhūtānāṁ hṛddeśe 'rjuna tiṣṭhati । bhrāmayan sarvabhūtāni yantrārūḍhāni māyayā ॥ 61 ॥","translation":"The Lord dwells, O Arjuna, in the heart-region of all beings, whirling all beings by His māyā, as though mounted on a machine.","context":"Why nature compels is now shown theologically: Īśvara, the Lord, tiṣṭhati — stands, abides — in the hṛd-deśa, the place of the heart, of every being; and from there bhrāmayan, He whirls, sarva-bhūtāni, all beings, yantra-ārūḍhāni, like figures mounted on a yantram, a machine, a potter's wheel of creatures, māyayā, by His power of māyā.","words":[["ईश्वरः","īśvaraḥ","the Lord"],["सर्वभूतानां","sarvabhūtānām","of all beings"],["हृद्देशेऽर्जुन","hṛddeśe 'rjuna","in the heart-region, O Arjuna"],["तिष्ठति","tiṣṭhati","dwells, abides"],["भ्रामयन्सर्वभूतानि","bhrāmayan sarvabhūtāni","whirling, all beings"],["यन्त्रारूढानि","yantrārūḍhāni","mounted on a machine"],["मायया","māyayā","by His māyā"]]}];
+
+      /* ================= question engine ================= */
+      function mulberry(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function shuffle(arr, rng) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      const TYPES = ['translation-verse', 'verse-translation', 'half-verse', 'speaker', 'fill-blank', 'which-chapter', 'word-meaning'];
+      const TYPE_LABEL = {
+        'translation-verse': 'Match the translation',
+        'verse-translation': 'What does it mean?',
+        'half-verse': 'Complete the verse',
+        'speaker': 'Who is speaking?',
+        'fill-blank': 'Fill in the blank',
+        'which-chapter': 'Which chapter?',
+        'word-meaning': 'Word meaning'
+      };
+      const TYPE_QUESTION = {
+        'translation-verse': 'Which verse carries this meaning?',
+        'verse-translation': 'What does this verse mean?',
+        'half-verse': 'How does the verse continue?',
+        'speaker': 'Who speaks this verse?',
+        'fill-blank': 'Which word is missing?',
+        'which-chapter': 'Which chapter is this verse from?',
+        'word-meaning': 'What does this word mean?'
+      };
+      const SPEAKER_MAP = [
+        [/^श्रीभगवान/, 'Śrī Bhagavān'],
+        [/^अर्जुन/, 'Arjuna'],
+        [/^सञ्जय/, 'Sañjaya'],
+        [/^दुर्योधन/, 'Duryodhana'],
+        [/^धृतराष्ट्र/, 'Dhṛtarāṣṭra']
+      ];
+      function canonicalSpeaker(raw) {
+        for (let i = 0; i < SPEAKER_MAP.length; i++) if (SPEAKER_MAP[i][0].test(raw)) return SPEAKER_MAP[i][1];
+        return raw;
+      }
+      const ALL_SPEAKERS = ['Śrī Bhagavān', 'Arjuna', 'Sañjaya', 'Duryodhana', 'Dhṛtarāṣṭra'];
+      const PARTICLES = new Set(['च', 'तु', 'हि', 'एव', 'अपि', 'न', 'स', 'ते', 'मे', 'यत्', 'तत्', 'चैव', 'वा', 'अथ', 'इति', 'तथा', 'यथा', 'एतत्']);
+      function stripSpeakerLine(text) {
+        const m = text.match(/^[^।]+उवाच\s*।\s*/);
+        return m ? text.slice(m[0].length) : text;
+      }
+      function splitHalves(text) {
+        const body = stripSpeakerLine(text);
+        const dandas = [];
+        for (let i = 0; i < body.length; i++) if (body[i] === '।') dandas.push(i);
+        if (!dandas.length) return [body, ''];
+        const mid = body.length / 2;
+        let best = dandas[0];
+        for (let k = 0; k < dandas.length; k++) if (Math.abs(dandas[k] - mid) < Math.abs(best - mid)) best = dandas[k];
+        return [body.slice(0, best + 1).trim(), body.slice(best + 1).trim()];
+      }
+      function splitTranslitFirstHalf(translit) {
+        let body = translit || '';
+        const dash = body.indexOf('—');
+        if (dash !== -1) body = body.slice(dash + 1).trim();
+        const dandas = [];
+        for (let i = 0; i < body.length; i++) if (body[i] === '।') dandas.push(i);
+        if (!dandas.length) return body;
+        const mid = body.length / 2;
+        let best = dandas[0];
+        for (let k = 0; k < dandas.length; k++) if (Math.abs(dandas[k] - mid) < Math.abs(best - mid)) best = dandas[k];
+        return body.slice(0, best + 1).trim();
+      }
+      function sameChapter(ch, rng, n, excludeIdx) {
+        const pool = [];
+        VERSES.forEach(function (v, i) { if (v.ch === ch && i !== excludeIdx) pool.push(i); });
+        return shuffle(pool, rng).slice(0, n);
+      }
+      function makeQuestion(type, verseIdx, rng) {
+        const verse = VERSES[verseIdx];
+        const ch = verse.ch;
+        const q = { type: type, ref: ch + '.' + verse.v, context: verse.context || '', prompt: null, options: null };
+        if (type === 'translation-verse') {
+          const d = sameChapter(ch, rng, 3, verseIdx);
+          const opts = shuffle([{ t: verse.text, tr: verse.translit, correct: true }].concat(d.map(function (i) { return { t: VERSES[i].text, tr: VERSES[i].translit, correct: false }; })), rng);
+          q.prompt = { kind: 'translation', text: verse.translation };
+          q.options = opts.map(function (o) { return { text: o.t, sub: o.tr, dev: true, correct: o.correct }; });
+        } else if (type === 'verse-translation') {
+          const d = sameChapter(ch, rng, 3, verseIdx);
+          const opts = shuffle([{ t: verse.translation, correct: true }].concat(d.map(function (i) { return { t: VERSES[i].translation, correct: false }; })), rng);
+          q.prompt = { kind: 'verse', text: verse.text, sub: verse.translit };
+          q.options = opts.map(function (o) { return { text: o.t, correct: o.correct }; });
+        } else if (type === 'half-verse') {
+          const halves = splitHalves(verse.text);
+          const d = sameChapter(ch, rng, 3, verseIdx);
+          const opts = shuffle([{ t: halves[1], correct: true }].concat(d.map(function (i) { return { t: splitHalves(VERSES[i].text)[1], correct: false }; })), rng);
+          q.prompt = { kind: 'verse', text: halves[0], sub: splitTranslitFirstHalf(verse.translit) };
+          q.options = opts.map(function (o) { return { text: o.t, dev: true, correct: o.correct }; });
+        } else if (type === 'speaker') {
+          const correct = canonicalSpeaker(verse.speaker);
+          const others = shuffle(ALL_SPEAKERS.filter(function (s) { return s !== correct; }), rng).slice(0, 3);
+          const opts = shuffle([{ t: correct, correct: true }].concat(others.map(function (s) { return { t: s, correct: false }; })), rng);
+          const trDash = verse.translit.indexOf('—');
+          q.prompt = { kind: 'verse', text: stripSpeakerLine(verse.text), sub: trDash !== -1 ? verse.translit.slice(trDash + 1).trim() : '' };
+          q.options = opts.map(function (o) { return { text: o.t, correct: o.correct }; });
+        } else if (type === 'fill-blank') {
+          const cands = verse.words.map(function (w, i) { return { w: w, i: i }; }).filter(function (e) { return e.w[0].length > 1 && !PARTICLES.has(e.w[0]); });
+          const pick = cands.length ? cands[Math.floor(rng() * cands.length)] : { w: verse.words[0], i: 0 };
+          const blank = pick.w[0];
+          const shown = verse.text.split(blank).join('_____');
+          let shownTr = verse.translit.split(pick.w[1]).join('_____');
+          if (shownTr === verse.translit) shownTr = '';
+          const pool = shuffle(VERSES.map(function (v, i) { return i; }).filter(function (i) { return i !== verseIdx; }), rng);
+          const distract = [];
+          for (let a = 0; a < pool.length && distract.length < 3; a++) {
+            const ws = VERSES[pool[a]].words;
+            for (let b = 0; b < ws.length; b++) {
+              if (ws[b][0].length > 1 && !PARTICLES.has(ws[b][0]) && ws[b][0] !== blank && distract.indexOf(ws[b][0]) === -1) distract.push(ws[b][0]);
+              if (distract.length >= 3) break;
+            }
+          }
+          const opts = shuffle([{ t: blank, correct: true }].concat(distract.map(function (t) { return { t: t, correct: false }; })), rng);
+          q.prompt = { kind: 'verse', text: shown, sub: shownTr };
+          q.options = opts.map(function (o) { return { text: o.t, dev: true, correct: o.correct }; });
+        } else if (type === 'which-chapter') {
+          const near = [];
+          for (let dd = 1; near.length < 3 && dd < 18; dd++) {
+            const cs = [ch - dd, ch + dd];
+            for (let c = 0; c < cs.length; c++) if (cs[c] >= 1 && cs[c] <= 18 && cs[c] !== ch && near.indexOf(cs[c]) === -1) near.push(cs[c]);
+          }
+          const opts = shuffle([{ t: 'Chapter ' + ch, correct: true }].concat(near.slice(0, 3).map(function (c) { return { t: 'Chapter ' + c, correct: false }; })), rng);
+          q.prompt = { kind: 'verse', text: verse.text, sub: verse.translit };
+          q.options = opts.map(function (o) { return { text: o.t, correct: o.correct }; });
+        } else if (type === 'word-meaning') {
+          const wi = Math.floor(rng() * verse.words.length);
+          const word = verse.words[wi];
+          const distract = [];
+          verse.words.forEach(function (w) { if (w[2] !== word[2] && distract.indexOf(w[2]) === -1) distract.push(w[2]); });
+          if (distract.length < 3) {
+            const pool = shuffle(VERSES.map(function (v, i) { return i; }).filter(function (i) { return i !== verseIdx; }), rng);
+            for (let a = 0; a < pool.length && distract.length < 3; a++) {
+              const ws = VERSES[pool[a]].words;
+              for (let b = 0; b < ws.length; b++) {
+                if (ws[b][2] !== word[2] && distract.indexOf(ws[b][2]) === -1) distract.push(ws[b][2]);
+                if (distract.length >= 3) break;
+              }
+            }
+          }
+          const opts = shuffle([{ t: word[2], correct: true }].concat(distract.slice(0, 3).map(function (t) { return { t: t, correct: false }; })), rng);
+          q.prompt = { kind: 'word', text: word[0], sub: word[1] };
+          q.options = opts.map(function (o) { return { text: o.t, correct: o.correct }; });
+        }
+        return q;
+      }
+      function validQuestion(q) {
+        if (!q || !q.options || q.options.length !== 4) return false;
+        if (q.options.filter(function (o) { return o.correct; }).length !== 1) return false;
+        const texts = q.options.map(function (o) { return o.text; });
+        if (texts.some(function (t) { return !t || !String(t).trim(); })) return false;
+        if (new Set(texts).size !== texts.length) return false;
+        if (!q.prompt || !q.prompt.text || !String(q.prompt.text).trim()) return false;
+        return true;
+      }
+      function buildRound(rng, count) {
+        const types = shuffle(TYPES, rng).slice(0, count);
+        const used = new Set();
+        const round = [];
+        for (let ti = 0; ti < types.length; ti++) {
+          let q = null;
+          for (let attempt = 0; attempt < 60 && !q; attempt++) {
+            const vi = Math.floor(rng() * VERSES.length);
+            if (used.has(vi)) continue;
+            const cand = makeQuestion(types[ti], vi, rng);
+            if (validQuestion(cand)) { q = cand; used.add(vi); }
+          }
+          if (q) round.push(q);
+        }
+        return round;
+      }
+
+      /* ================= formation diagrams (quiet line art, progress fills in) ================= */
+      const GOLD = '#b8860b', GOLD_HI = '#d4a017', MAROON = '#7c2128', FAINT = 'rgba(150,120,70,0.35)';
+      function polar(cx, cy, r, deg) {
+        const a = (deg - 90) * Math.PI / 180;
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      }
+      function arcPath(cx, cy, r, startDeg, endDeg) {
+        const s = polar(cx, cy, r, startDeg), e = polar(cx, cy, r, endDeg);
+        const large = (endDeg - startDeg) > 180 ? 1 : 0;
+        return 'M ' + s[0].toFixed(1) + ' ' + s[1].toFixed(1) + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + e[0].toFixed(1) + ' ' + e[1].toFixed(1);
+      }
+      function diagramSVG(id, done, total) {
+        let inner = '';
+        if (id === 'chakra') {
+          const cx = 60, cy = 60;
+          const radii = total === 3 ? [52, 36, 20] : [52, 42, 32, 22, 13];
+          for (let i = 0; i < total; i++) {
+            const gapAt = 40 + i * 65;
+            const isDone = i < done;
+            inner += '<path d="' + arcPath(cx, cy, radii[i], gapAt + 14, gapAt + 346) + '" fill="none" stroke="' + (isDone ? GOLD_HI : GOLD) + '" stroke-width="' + (isDone ? 3 : 1.6) + '" opacity="' + (isDone ? 1 : 0.55) + '"/>';
+            const gp = polar(cx, cy, radii[i], gapAt);
+            inner += '<circle cx="' + gp[0].toFixed(1) + '" cy="' + gp[1].toFixed(1) + '" r="2.4" fill="' + (isDone ? GOLD_HI : MAROON) + '"/>';
+          }
+          for (let s = 0; s < 8; s++) {
+            const p = polar(cx, cy, 8.5, s * 45);
+            inner += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="' + MAROON + '" stroke-width="1.3"/>';
+          }
+          inner += '<circle cx="' + cx + '" cy="' + cy + '" r="3.4" fill="' + (done >= total ? GOLD_HI : MAROON) + '"/>';
+        } else if (id === 'padma') {
+          const cx = 60, cy = 60;
+          for (let i = 0; i < total; i++) {
+            const ang = i * (360 / total);
+            const isDone = i < done;
+            const tip = polar(cx, cy, 50, ang), l = polar(cx, cy, 26, ang - 30), r = polar(cx, cy, 26, ang + 30);
+            inner += '<path d="M ' + l[0].toFixed(1) + ' ' + l[1].toFixed(1) + ' Q ' + polar(cx, cy, 47, ang - 17)[0].toFixed(1) + ' ' + polar(cx, cy, 47, ang - 17)[1].toFixed(1) + ' ' + tip[0].toFixed(1) + ' ' + tip[1].toFixed(1) + ' Q ' + polar(cx, cy, 47, ang + 17)[0].toFixed(1) + ' ' + polar(cx, cy, 47, ang + 17)[1].toFixed(1) + ' ' + r[0].toFixed(1) + ' ' + r[1].toFixed(1) + '" fill="' + (isDone ? 'rgba(212,160,23,0.35)' : 'none') + '" stroke="' + (isDone ? GOLD_HI : GOLD) + '" stroke-width="' + (isDone ? 2.4 : 1.5) + '" opacity="' + (isDone ? 1 : 0.6) + '"/>';
+          }
+          inner += '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="none" stroke="' + GOLD + '" stroke-width="1.5" opacity="0.7"/>';
+          inner += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + (done >= total ? GOLD_HI : MAROON) + '"/>';
+        } else {
+          /* garuda: one calm outline, five stations */
+          const allStations = [
+            { x: 16, y: 40 }, { x: 104, y: 40 }, { x: 60, y: 52 }, { x: 60, y: 30 }, { x: 60, y: 14 }
+          ];
+          const stations = total === 3 ? [allStations[0], allStations[1], allStations[4]] : allStations;
+          inner += '<path d="M 60 20 C 48 26 30 26 10 36 C 26 42 34 48 44 50 C 40 62 44 78 52 92 L 60 84 L 68 92 C 76 78 80 62 76 50 C 86 48 94 42 110 36 C 90 26 72 26 60 20 Z" fill="none" stroke="' + GOLD + '" stroke-width="1.6" opacity="0.75"/>';
+          inner += '<path d="M 55 22 L 60 12 L 65 22" fill="none" stroke="' + MAROON + '" stroke-width="1.6"/>';
+          for (let i = 0; i < stations.length; i++) {
+            const st = stations[i], isDone = i < done, isNow = i === done;
+            inner += '<circle cx="' + st.x + '" cy="' + st.y + '" r="' + (isNow ? 6 : 4.6) + '" fill="' + (isDone ? GOLD_HI : 'var(--card)') + '" stroke="' + (isDone || isNow ? GOLD_HI : MAROON) + '" stroke-width="1.8"/>';
+          }
+        }
+        return '<svg viewBox="0 0 120 120" role="img" aria-label="Progress along the path">' + inner + '</svg>';
+      }
+
+      /* ================= game state ================= */
+      const FORMATION_IDS = ['chakra', 'padma', 'garuda'];
+      const GEN_URL = 'https://1amongus.github.io/gita-quiz-generator/?utm_source=landing-quiz&utm_medium=quiz&utm_campaign=gita-journey';
+      const CHAPTERS_URL = 'https://1amongus.github.io/gita-quiz-generator/chapters.html?utm_source=landing-quiz&utm_medium=quiz&utm_campaign=gita-journey';
+      /* A/B test: each visit is served either 3 or 5 questions — nothing else.
+         The variant is drawn once per visit, stays fixed for every replay in
+         the visit, is labelled on every analytics event, and rides along on
+         the onward links so the rest of the journey keeps the same variant.
+         A quiz_length=3 or quiz_length=5 in the address keeps a variant that
+         was assigned earlier in the journey (and allows forcing one to test). */
+      function pickVariant() {
+        try {
+          const p = new URLSearchParams(window.location.search);
+          const q = p.get('quiz_length') || p.get('ab_variant') || '';
+          if (q === '3' || q === 'A_3q') return 3;
+          if (q === '5' || q === 'B_5q') return 5;
+        } catch (e) { /* fall through to the draw */ }
+        return Math.random() < 0.5 ? 3 : 5;
+      }
+      const QUIZ_LENGTH = pickVariant();
+      const AB_VARIANT = QUIZ_LENGTH === 3 ? 'A_3q' : 'B_5q';
+      const LENGTH_WORD = QUIZ_LENGTH === 3 ? 'three' : 'five';
+      const GEN_URL_JOURNEY = GEN_URL + '&quiz_length=' + QUIZ_LENGTH + '&ab_variant=' + AB_VARIANT;
+      const CHAPTERS_URL_JOURNEY = CHAPTERS_URL + '&quiz_length=' + QUIZ_LENGTH + '&ab_variant=' + AB_VARIANT;
+      let formation = null, round = [], idx = 0, score = 0, streak = 0, bestStreak = 0, correctCount = 0, answered = false, finished = false;
+
+      const $ = function (id) { return document.getElementById(id); };
+
+      /* Journey analytics: every step of the funnel is pushed to the GTM
+         dataLayer (container GTM-NQWQ63NX, shared with the generator), so
+         Instagram arrival → quiz → onward click reports as one journey. */
+      function track(eventName, params) {
+        try {
+          window.dataLayer = window.dataLayer || [];
+          const payload = { event: eventName, journey_stage: 'landing_quiz', experiment: 'quiz_length_3v5', ab_variant: AB_VARIANT, quiz_length: QUIZ_LENGTH };
+          if (params) { for (const k in params) payload[k] = params[k]; }
+          window.dataLayer.push(payload);
+        } catch (e) { /* analytics must never break the quiz */ }
+      }
+      const diagramEl = $('diagram'), dotsEl = $('dots');
+
+      function renderProgress() {
+        diagramEl.innerHTML = diagramSVG(formation, correctCount, round.length || QUIZ_LENGTH);
+        $('qNow').textContent = finished ? 'Complete' : 'Question ' + (idx + 1);
+        $('qOf').textContent = 'of ' + (round.length || QUIZ_LENGTH);
+        $('scoreVal').textContent = score;
+        $('streakVal').textContent = streak >= 2 ? '· ' + streak + ' in a row' : '';
+        dotsEl.innerHTML = '';
+        for (let i = 0; i < round.length; i++) {
+          const d = document.createElement('span');
+          d.className = 'dot' + (i < idx || (answered && i === idx) ? ' done' : '') + (i === idx && !answered ? ' now' : '');
+          dotsEl.appendChild(d);
+        }
+      }
+
+      function renderQuestion() {
+        const q = round[idx];
+        answered = false;
+        $('qType').textContent = TYPE_LABEL[q.type];
+        $('qAsk').textContent = TYPE_QUESTION[q.type];
+        const p = $('qPrompt');
+        if (q.prompt.kind === 'word') {
+          p.innerHTML = '<div class="word-big"></div><div class="word-tr"></div>';
+          p.querySelector('.word-big').textContent = q.prompt.text;
+          p.querySelector('.word-tr').textContent = q.prompt.sub || '';
+        } else if (q.prompt.kind === 'translation') {
+          p.innerHTML = '<div class="en"></div>';
+          p.querySelector('.en').textContent = q.prompt.text;
+        } else {
+          p.innerHTML = '<div class="dev"></div>' + (q.prompt.sub ? '<div class="tr"></div>' : '');
+          p.querySelector('.dev').textContent = q.prompt.text;
+          if (q.prompt.sub) p.querySelector('.tr').textContent = q.prompt.sub;
+        }
+        const box = $('qOptions');
+        box.innerHTML = '';
+        const keys = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function (opt, oi) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt';
+          const key = document.createElement('span');
+          key.className = 'key'; key.textContent = keys[oi];
+          const tx = document.createElement('span');
+          tx.className = 'o-text' + (opt.dev ? ' dev' : '');
+          tx.textContent = opt.text;
+          if (opt.sub) {
+            const sub = document.createElement('span');
+            sub.className = 'o-sub'; sub.textContent = opt.sub;
+            tx.appendChild(sub);
+          }
+          b.appendChild(key); b.appendChild(tx);
+          b.addEventListener('click', function () { answer(b, opt, q); });
+          box.appendChild(b);
+        });
+        const fb = $('qFeedback');
+        fb.className = 'feedback'; fb.innerHTML = '';
+        $('nextRow').className = 'next-row';
+        renderProgress();
+      }
+
+      function answer(btn, opt, q) {
+        if (answered) return;
+        answered = true;
+        const buttons = $('qOptions').querySelectorAll('.opt');
+        buttons.forEach(function (b, bi) {
+          b.disabled = true;
+          if (q.options[bi].correct) b.classList.add('correct');
+          else if (b === btn) b.classList.add('wrong');
+          else b.classList.add('dim');
+        });
+        let head;
+        if (opt.correct) {
+          correctCount++;
+          streak++;
+          bestStreak = Math.max(bestStreak, streak);
+          score += 100 + (streak > 1 ? (streak - 1) * 20 : 0);
+          head = 'Correct.';
+        } else {
+          streak = 0;
+          const right = q.options.filter(function (o) { return o.correct; })[0];
+          head = 'Not quite — the answer is: ' + right.text;
+        }
+        track('question_answer', {
+          question_number: idx + 1,
+          question_type: q.type,
+          verse_ref: q.ref,
+          correct: !!opt.correct,
+          formation: formation
+        });
+        const fb = $('qFeedback');
+        fb.className = 'feedback show ' + (opt.correct ? 'good' : 'bad');
+        fb.innerHTML = '<div class="f-head"></div><span class="f-ref"></span> <span class="f-ctx"></span>';
+        fb.querySelector('.f-head').textContent = head;
+        fb.querySelector('.f-ref').textContent = 'Gita ' + q.ref + '.';
+        fb.querySelector('.f-ctx').textContent = q.context || '';
+        $('nextBtn').textContent = idx === round.length - 1 ? 'See your result' : 'Next question';
+        $('nextRow').className = 'next-row show';
+        renderProgress();
+      }
+
+      function showResult() {
+        finished = true;
+        $('quizView').style.display = 'none';
+        const rv = $('resultView');
+        rv.className = 'result show';
+        $('resultDiagram').innerHTML = diagramSVG(formation, round.length, round.length);
+        $('rScore').textContent = score;
+        $('rOf').textContent = correctCount + ' of ' + round.length + ' correct' + (bestStreak >= 3 ? ' · best run: ' + bestStreak + ' in a row' : '');
+        let msg, sub;
+        if (correctCount === round.length) { msg = 'You reached the centre.'; sub = 'All ' + LENGTH_WORD + ' answers true. The full generator has 700 verses waiting.'; }
+        else if (correctCount >= Math.ceil(round.length * 0.6)) { msg = 'Deep inside now.'; sub = 'A strong run. ' + LENGTH_WORD.charAt(0).toUpperCase() + LENGTH_WORD.slice(1) + ' more questions will take you further in.'; }
+        else if (correctCount >= 1) { msg = 'The way in is open.'; sub = 'Every attempt teaches the path. Try another ' + LENGTH_WORD + '.'; }
+        else { msg = 'The path is shown in the answers.'; sub = 'Read the verse notes as you go — the next run will carry you further.'; }
+        $('rMsg').textContent = msg;
+        $('rSub').textContent = sub;
+        track('quiz_complete', {
+          score: score,
+          correct_count: correctCount,
+          best_streak: bestStreak,
+          formation: formation
+        });
+        $('aboutToggleFoot').textContent = 'About the path you just walked';
+        renderProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      let gamesPlayed = 0;
+      function newGame() {
+        const rng = mulberry((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+        formation = FORMATION_IDS[Math.floor(rng() * FORMATION_IDS.length)];
+        round = buildRound(rng, QUIZ_LENGTH);
+        idx = 0; score = 0; streak = 0; bestStreak = 0; correctCount = 0; finished = false;
+        gamesPlayed++;
+        track('quiz_start', { formation: formation, replay: gamesPlayed > 1 });
+        $('brandSub').textContent = 'Today’s ' + LENGTH_WORD + ' questions';
+        $('againBtn').textContent = 'Play Again';
+        $('resultView').className = 'result';
+        $('quizView').style.display = '';
+        $('copiedNote').textContent = '';
+        $('aboutToggleFoot').textContent = 'About the path';
+        renderQuestion();
+      }
+
+      $('nextBtn').addEventListener('click', function () {
+        if (idx === round.length - 1) showResult();
+        else { idx++; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      });
+      $('againBtn').addEventListener('click', function () { newGame(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.querySelectorAll('.chapters-link').forEach(function (a) {
+        a.href = CHAPTERS_URL_JOURNEY;
+        a.addEventListener('click', function () {
+          track('journey_next', { destination: 'chapter_quizzes', correct_count: correctCount, score: score });
+        });
+      });
+      document.querySelectorAll('.gen-link').forEach(function (a) {
+        a.href = GEN_URL_JOURNEY;
+        a.addEventListener('click', function () {
+          track('journey_next', { destination: 'quiz_generator', correct_count: correctCount, score: score });
+        });
+      });
+      $('copyBtn').addEventListener('click', function () {
+        track('share_copy', { method: 'copy_link', destination: 'quiz_generator' });
+        const note = $('copiedNote');
+        function done() { note.textContent = 'Link copied — pass it on.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(GEN_URL_JOURNEY).then(done, function () { note.textContent = GEN_URL_JOURNEY; });
+        } else { note.textContent = GEN_URL_JOURNEY; }
+      });
+
+      /* about panel */
+      document.querySelectorAll('[data-diagram]').forEach(function (el) {
+        el.innerHTML = diagramSVG(el.getAttribute('data-diagram'), 5, 5);
+      });
+      const aboutPanel = $('aboutPanel');
+      function toggleAbout() {
+        const open = aboutPanel.classList.toggle('show');
+        if (open) {
+          track('about_open', {});
+          aboutPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      $('aboutToggleTop').addEventListener('click', toggleAbout);
+      $('aboutToggleFoot').addEventListener('click', toggleAbout);
+
+      newGame();
+    </script>
+  </body>
+</html>
