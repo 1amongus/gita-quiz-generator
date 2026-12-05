@@ -73,9 +73,14 @@
       /* ---------- journey strip ---------- */
       .journey {
         display: flex; align-items: center; gap: 6px;
-        padding: 16px 2px 4px; font-size: 12.5px; color: var(--ink-soft);
+        padding: 12px 2px 2px; font-size: 12.5px; color: var(--ink-soft);
         flex-wrap: wrap;
       }
+      /* Mid-quiz the journey strip is dead weight above the question —
+         the quiz has its own "leave this chapter quiz" exit, and the
+         strip returns on the index and results screens. Hiding it
+         keeps the question, feedback and Next on one phone screen. */
+      body.in-quiz .journey { display: none; }
       .journey .stop { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; }
       .journey .dot {
         width: 9px; height: 9px; border-radius: 50%;
@@ -144,41 +149,41 @@
       /* ---------- quiz ---------- */
       .quiz-top {
         display: flex; align-items: baseline; justify-content: space-between;
-        gap: 12px; margin: 16px 0 8px; flex-wrap: wrap;
+        gap: 12px; margin: 10px 0 6px; flex-wrap: wrap;
       }
-      .quiz-ch { font-family: "Cormorant Garamond", serif; font-size: 21px; font-weight: 700; color: var(--maroon-deep); }
+      .quiz-ch { font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 700; color: var(--maroon-deep); }
       @media (prefers-color-scheme: dark) { .quiz-ch { color: var(--gold-bright); } }
       .quiz-count { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
       .quiz-count .score { color: var(--maroon); }
-      .bar { height: 7px; background: var(--gold-soft); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+      .bar { height: 6px; background: var(--gold-soft); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
       .bar > div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); width: 0; transition: width 0.35s ease; }
       @media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
 
       .qcard {
         position: relative; overflow: hidden;
         background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-        padding: 20px 18px 18px; box-shadow: var(--shadow);
+        padding: 15px 16px 13px; box-shadow: var(--shadow);
       }
       .q-tag {
-        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.09em;
+        display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em;
         text-transform: uppercase; color: var(--maroon);
-        border: 1px solid var(--gold); border-radius: 999px; padding: 4px 11px; margin-bottom: 12px;
+        border: 1px solid var(--gold); border-radius: 999px; padding: 3px 10px; margin-bottom: 9px;
       }
-      .q-label { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 600; line-height: 1.3; margin: 0 0 12px; }
+      .q-label { font-family: "Cormorant Garamond", serif; font-size: 20px; font-weight: 600; line-height: 1.28; margin: 0 0 9px; }
       .q-verse {
-        font-family: "Tiro Devanagari Sanskrit", serif; font-size: 20.5px; line-height: 1.65;
-        margin: 0 0 6px; color: var(--ink);
+        font-family: "Tiro Devanagari Sanskrit", serif; font-size: 19.5px; line-height: 1.55;
+        margin: 0 0 5px; color: var(--ink);
       }
       .q-verse .hl { background: var(--gold-soft); border-radius: 4px; padding: 0 3px; }
       .q-lat { font-style: italic; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 6px; }
       .q-en { font-size: 17.5px; line-height: 1.55; margin: 0 0 6px; }
 
-      .opts { display: grid; gap: 9px; margin-top: 16px; }
+      .opts { display: grid; gap: 8px; margin-top: 12px; }
       .opt {
         display: block; width: 100%; text-align: left; font: inherit; cursor: pointer;
         background: var(--card-2); color: var(--ink);
-        border: 1.5px solid var(--line); border-radius: 9px; padding: 12px 14px;
-        line-height: 1.5;
+        border: 1.5px solid var(--line); border-radius: 9px; padding: 10px 13px;
+        line-height: 1.45;
       }
       .opt:hover:not(:disabled) { border-color: var(--gold); }
       .opt:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
@@ -203,7 +208,7 @@
       .opt.wrong .mark { color: var(--bad); }
 
       .feedback {
-        margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px;
+        margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px;
       }
       /* the verdict line glides in on the same curve as the formation */
       .feedback .verdict { font-weight: 700; font-size: 16.5px; margin: 0 0 8px; animation: fb-in .38s cubic-bezier(.22, 1, .36, 1); }
@@ -218,7 +223,7 @@
       .feedback .f-en { font-size: 15.5px; line-height: 1.55; margin: 0 0 5px; }
       .feedback .f-ctx { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 0; font-style: italic; }
 
-      .next-row { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .next-row { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         font: inherit; font-weight: 700; font-size: 16px; cursor: pointer;
@@ -232,7 +237,7 @@
       .btn-ghost:hover { border-color: var(--gold); color: var(--ink); }
       @media (prefers-color-scheme: dark) { .btn-ghost { color: var(--gold-bright); } }
       .btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-      .quit-row { margin-top: 14px; }
+      .quit-row { margin-top: 8px; }
       .quit {
         background: none; border: none; font: inherit; font-size: 14px; cursor: pointer;
         color: var(--ink-soft); text-decoration: underline; padding: 8px 4px;
@@ -262,8 +267,13 @@
          (the Wheel), Padma (the Lotus) or Garuda (the Eagle) — and a
          correct answer fires that formation out of the tapped answer.
          All three run on the mockups' one continuous ease
-         (cubic-bezier(.22, .61, .21, 1)), transform + opacity only, in
-         the page's own gold so they sit on parchment and dark alike. */
+         (cubic-bezier(.22, .61, .21, 1)), transform + opacity only.
+         The mockup's pale golds are tuned for its dark indigo card;
+         on this page's parchment they washed out — the wheel's spokes
+         and rings all but vanished and the eagle's feathers merged
+         into a smudge — so Chakra and Garuda use deepened golds on
+         the light card, and the mockup's own pale golds verbatim on
+         the dark card (see the dark-scheme block after Garuda). */
       .fx {
         position: absolute; width: 0; height: 0;
         pointer-events: none; z-index: 6;
@@ -274,7 +284,7 @@
       /* chakra — spoked rings spin up and unlock in waves */
       .cring {
         position: absolute; left: 0; top: 0;
-        border: 1.5px solid rgba(217, 164, 65, .5); border-radius: 50%;
+        border: 1.5px solid rgba(160, 116, 30, .8); border-radius: 50%;
         will-change: transform, opacity;
         animation: spinRing 1.2s var(--ease) both;
       }
@@ -285,10 +295,10 @@
         100% { transform: scale(1) rotate(var(--spin)); opacity: 0; }
       }
       .cdot { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--gold-bright); }
-      .spoke { position: absolute; left: 50%; top: 50%; width: 2px; height: 50%; margin-left: -1px; background: linear-gradient(180deg, rgba(236, 205, 133, .85), rgba(236, 205, 133, .05)); transform-origin: top center; }
+      .spoke { position: absolute; left: 50%; top: 50%; width: 2px; height: 50%; margin-left: -1px; background: linear-gradient(180deg, rgba(184, 134, 11, .95), rgba(184, 134, 11, .07)); transform-origin: top center; }
       .flare {
         position: absolute; width: 168px; height: 168px; margin: -84px 0 0 -84px;
-        border: 2px solid var(--gold); border-radius: 50%;
+        border: 2px solid rgba(160, 116, 30, .85); border-radius: 50%;
         will-change: transform, opacity;
         animation: flareA 1s .4s ease-out both;
       }
@@ -315,11 +325,13 @@
       .feather {
         position: absolute; left: -5px; bottom: 0; width: 10px;
         border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
-        background: linear-gradient(180deg, #f0d089, #c1902f);
+        background: linear-gradient(180deg, #eabd5a, #a87c22);
+        box-shadow: inset 0 0 0 1px rgba(122, 88, 20, .5);
         transform-origin: 50% 100%;
         will-change: transform, opacity;
         animation: fanA 1.1s var(--ease) both;
       }
+      .feather-l { background: linear-gradient(180deg, #e2b34c, #97701f); }
       @keyframes fanA {
         0% { transform: rotate(var(--fold)) scale(.5); opacity: 0; }
         22% { opacity: 1; }
@@ -329,16 +341,28 @@
       .gbody {
         position: absolute; left: -7px; top: -14px; width: 14px; height: 28px;
         border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
-        background: linear-gradient(180deg, #f6e3ae, #cf9a3f);
+        background: linear-gradient(180deg, #f2cd74, #b3872a);
         will-change: transform, opacity;
         animation: bodyA 1.1s var(--ease) both;
       }
       .ghead {
         position: absolute; left: -5px; top: -26px; width: 10px; height: 10px; border-radius: 50%;
-        background: #f6e3ae; will-change: transform, opacity;
+        background: #f2cd74; will-change: transform, opacity;
         animation: bodyA 1.1s .08s var(--ease) both;
       }
       @keyframes bodyA { 0% { transform: translateY(10px) scale(.4); opacity: 0; } 25% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-5px) scale(1); opacity: 0; } }
+
+      /* Dark card: the mockup's pale golds verbatim — they glow on the
+         deep ground exactly as they do on the mockup's indigo. */
+      @media (prefers-color-scheme: dark) {
+        .cring { border-color: rgba(217, 164, 65, .38); }
+        .spoke { background: linear-gradient(180deg, rgba(236, 205, 133, .85), rgba(236, 205, 133, .05)); }
+        .flare { border-color: rgba(236, 205, 133, .85); }
+        .feather { background: linear-gradient(180deg, #f0d089, #c1902f); box-shadow: none; }
+        .feather-l { background: linear-gradient(180deg, #e8c877, #b9822e); }
+        .gbody { background: linear-gradient(180deg, #f6e3ae, #cf9a3f); }
+        .ghead { background: #f6e3ae; }
+      }
 
       /* reduced-motion still: a calm ring of eight lights */
       .fx-still .sring { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border: 1.5px solid var(--gold); border-radius: 50%; }
@@ -41008,6 +41032,7 @@
       indexView.classList.toggle("hidden", which !== "index");
       quizView.classList.toggle("hidden", which !== "quiz");
       resultView.classList.toggle("hidden", which !== "result");
+      document.body.classList.toggle("in-quiz", which === "quiz");
       window.scrollTo(0, 0);
     }
 
@@ -41069,6 +41094,7 @@
 
     function renderQuestion(){
       answered = false;
+      window.scrollTo(0, 0);
       var q = quiz[current];
       qCount.textContent = "Question " + (current + 1) + " of " + quiz.length;
       qScore.textContent = "Score " + score;
@@ -41166,7 +41192,7 @@
           f.style.setProperty("--fold", (side * (138 + i * 3)) + "deg");
           f.style.setProperty("--spread", (side * (14 + i * 14)) + "deg");
           f.style.animationDelay = (i * 48) + "ms";
-          if (side < 0) f.style.background = "linear-gradient(180deg,#e8c877,#b9822e)";
+          if (side < 0) f.classList.add("feather-l");
         }
       });
       fxEl("div", "gbody", fx);
